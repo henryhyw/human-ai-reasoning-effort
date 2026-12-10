@@ -1,0 +1,951 @@
+{
+  "rows": [
+    {
+      "id": "T003",
+      "model": "DeepSeek-R1",
+      "item": "1cf80156.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 2,
+        "source_check_lines": [
+          960,
+          974
+        ],
+        "measurement": "width",
+        "output_position_zero_based": null,
+        "retained_prediction": 4,
+        "demonstrated_output": 3,
+        "coded_program": {
+          "name": "crop",
+          "keep_nonzero_rows": true,
+          "shifted_final_row": true
+        },
+        "procedure_output": "|0100|0110|0010|0111|0010|"
+      }
+    },
+    {
+      "id": "T004",
+      "model": "DeepSeek-R1",
+      "item": "af22c60d.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 1,
+        "source_check_lines": [
+          336,
+          348
+        ],
+        "measurement": "cell",
+        "output_position_zero_based": [
+          2,
+          0
+        ],
+        "retained_prediction": 4,
+        "demonstrated_output": 9,
+        "coded_program": {
+          "name": "symmetric_zero_repair"
+        },
+        "procedure_output": "|399944943444424444244443494499|999493934432233223322344393949|493344934244333443334424394433|433444992342333443332432994443|999399994334334444334334999939|434439994223444334443224999344|344442443737722332277373442444|443223327277727337277727233223|432444323737277000027373234442|424442437772233000022777342444|432444323737277227727377234442|424442437772233223322722342444|424433347722327777232272433344|234233342273227777223733433324|433433442773772332773733443343|422344433322773223772233344432|422344433322773223772233344432|433433442773772332773772443343|234233342273227777223722433324|424433347722327227732277433344|424442437772233000022777342444|432444323737277000027373234442|443223327277727337277727233223|344442443737722332277373442444|434439994223444334443224999344|999399994334334444334334999939|433444992342333443332432994443|493344934244333443334424394433|944334344244424334244424434334|999433944324443223444234493349|"
+      }
+    },
+    {
+      "id": "T007",
+      "model": "DeepSeek-R1",
+      "item": "1e0a9b12.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 2,
+        "source_check_lines": [
+          1221,
+          1229
+        ],
+        "coded_program": {
+          "name": "gravity",
+          "conditional_single_move": true
+        },
+        "output_position_zero_based": [
+          3,
+          0
+        ],
+        "retained_prediction": 0,
+        "demonstrated_output": 4,
+        "procedure_output": "|000000|000000|000000|000000|400800|407809|",
+        "measurement": "cell"
+      }
+    },
+    {
+      "id": "T009",
+      "model": "DeepSeek-R1",
+      "item": "6df30ad6.json",
+      "correct": false,
+      "verified_retained_check": false
+    },
+    {
+      "id": "T011",
+      "model": "DeepSeek-R1",
+      "item": "9356391f.json",
+      "correct": false,
+      "verified_retained_check": false
+    },
+    {
+      "id": "T012",
+      "model": "DeepSeek-R1",
+      "item": "137f0df0.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 2,
+        "source_check_lines": [
+          1213,
+          1220
+        ],
+        "coded_program": {
+          "name": "blank_rows",
+          "local_gap_only": true
+        },
+        "output_position_zero_based": [
+          0,
+          4
+        ],
+        "retained_prediction": 0,
+        "demonstrated_output": 2,
+        "procedure_output": "|0055005500|0055005500|1122222211|0055005500|0055005500|1122222211|0055005500|0055005500|0000110000|1111111111|",
+        "measurement": "cell"
+      }
+    },
+    {
+      "id": "T017",
+      "model": "DeepSeek-R1",
+      "item": "8403a5d5.json",
+      "correct": false,
+      "verified_retained_check": false
+    },
+    {
+      "id": "T020",
+      "model": "DeepSeek-R1",
+      "item": "575b1a71.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 1,
+        "source_check_lines": [
+          1881,
+          1892
+        ],
+        "coded_program": {
+          "name": "rank_zero_columns",
+          "modulo": true
+        },
+        "output_position_zero_based": [
+          0,
+          5
+        ],
+        "retained_prediction": 2,
+        "demonstrated_output": 3,
+        "procedure_output": "|5555525555|5555555555|5555555555|5255525555|5555125555|5255155555|5255155555|5555555515|5255125515|5555555515|",
+        "measurement": "cell"
+      }
+    },
+    {
+      "id": "T021",
+      "model": "DeepSeek-R1",
+      "item": "31aa019c.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 2,
+        "source_check_lines": [
+          1485,
+          1495
+        ],
+        "coded_program": {
+          "name": "frame_seed",
+          "criterion": "single_in_row"
+        },
+        "output_position_zero_based": [
+          2,
+          7
+        ],
+        "retained_prediction": 2,
+        "demonstrated_output": 6,
+        "procedure_output": "|0000000000|0000000000|0000002220|0000002120|0000002220|0000000000|0000000000|0000000000|0000000000|0000000000|",
+        "measurement": "cell"
+      }
+    },
+    {
+      "id": "T023",
+      "model": "DeepSeek-R1",
+      "item": "6df30ad6.json",
+      "correct": true,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 2,
+        "source_check_lines": [
+          1163,
+          1173
+        ],
+        "measurement": "cell",
+        "output_position_zero_based": [
+          3,
+          3
+        ],
+        "retained_prediction": 2,
+        "demonstrated_output": 9,
+        "coded_program": {
+          "name": "recolor_fives"
+        },
+        "procedure_output": "|0000000000|0000000000|0000000000|0002220000|0002220000|0002220000|0000000000|0000000000|0000000000|0000000000|"
+      }
+    },
+    {
+      "id": "T025",
+      "model": "DeepSeek-R1",
+      "item": "dae9d2b5.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 2,
+        "source_check_lines": [
+          1162,
+          1169
+        ],
+        "measurement": "cell",
+        "output_position_zero_based": [
+          2,
+          2
+        ],
+        "retained_prediction": 0,
+        "demonstrated_output": 6,
+        "coded_program": {
+          "name": "adjacent_context"
+        },
+        "procedure_output": "|660|600|060|"
+      }
+    },
+    {
+      "id": "T028",
+      "model": "DeepSeek-R1",
+      "item": "272f95fa.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 2,
+        "source_check_lines": [
+          422,
+          435
+        ],
+        "measurement": "cell",
+        "output_position_zero_based": [
+          0,
+          9
+        ],
+        "retained_prediction": 2,
+        "demonstrated_output": 8,
+        "coded_program": {
+          "name": "pillar_sections",
+          "extend_right": true
+        },
+        "procedure_output": "|00822222228000|00822222228000|00822222228000|00822222228000|88888888888888|44866666668333|44866666668333|88888888888888|00811111118000|00811111118000|00811111118000|00811111118000|"
+      }
+    },
+    {
+      "id": "T034",
+      "model": "DeepSeek-R1",
+      "item": "e48d4e1a.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 4,
+        "source_check_lines": [
+          1755,
+          1768
+        ],
+        "measurement": "cell",
+        "output_position_zero_based": [
+          3,
+          0
+        ],
+        "retained_prediction": 0,
+        "demonstrated_output": 3,
+        "coded_program": {
+          "name": "count_marker_row"
+        },
+        "procedure_output": "|0003000000|0003000000|0003000000|0003000000|0003000000|0003000000|0003000000|0003000000|0003000000|3333333333|"
+      }
+    },
+    {
+      "id": "T037",
+      "model": "DeepSeek-R1",
+      "item": "b8825c91.json",
+      "correct": true,
+      "verified_retained_check": false
+    },
+    {
+      "id": "T044",
+      "model": "DeepSeek-R1",
+      "item": "137f0df0.json",
+      "correct": true,
+      "verified_retained_check": false
+    },
+    {
+      "id": "T045",
+      "model": "DeepSeek-R1",
+      "item": "5207a7b5.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 2,
+        "source_check_lines": [
+          1187,
+          1197
+        ],
+        "measurement": "cell",
+        "output_position_zero_based": [
+          1,
+          3
+        ],
+        "retained_prediction": 0,
+        "demonstrated_output": 6,
+        "coded_program": {
+          "name": "stepped_fill",
+          "from_marker_height": false
+        },
+        "procedure_output": "|88560000|88500000|88500000|88500000|88000000|88000000|80000000|80000000|00000000|00000000|00000000|"
+      }
+    },
+    {
+      "id": "T047",
+      "model": "DeepSeek-R1",
+      "item": "9356391f.json",
+      "correct": false,
+      "verified_retained_check": false
+    },
+    {
+      "id": "T048",
+      "model": "DeepSeek-R1",
+      "item": "833dafe3.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 1,
+        "source_check_lines": [
+          1526,
+          1535
+        ],
+        "measurement": "row2_column3_claim",
+        "output_position_zero_based": [
+          1,
+          2
+        ],
+        "retained_prediction": 0,
+        "demonstrated_output": 3,
+        "coded_program": null,
+        "procedure_output": null
+      }
+    },
+    {
+      "id": "T051",
+      "model": "DeepSeek-R1",
+      "item": "834ec97d.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 1,
+        "source_check_lines": [
+          655,
+          671
+        ],
+        "coded_program": {
+          "name": "upward_stripes",
+          "marker_parity": false
+        },
+        "output_position_zero_based": [
+          0,
+          0
+        ],
+        "retained_prediction": 4,
+        "demonstrated_output": 0,
+        "procedure_output": "|404|020|000|",
+        "measurement": "cell"
+      }
+    },
+    {
+      "id": "T053",
+      "model": "DeepSeek-R1",
+      "item": "31aa019c.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 2,
+        "source_check_lines": [
+          1110,
+          1118
+        ],
+        "coded_program": {
+          "name": "frame_seed",
+          "criterion": "single_in_row",
+          "shift_odd": true
+        },
+        "output_position_zero_based": [
+          2,
+          7
+        ],
+        "retained_prediction": 2,
+        "demonstrated_output": 6,
+        "procedure_output": "|0000000000|0000000000|0000000222|0000000212|0000000222|0000000000|0000000000|0000000000|0000000000|0000000000|",
+        "measurement": "cell"
+      }
+    },
+    {
+      "id": "T056",
+      "model": "DeepSeek-R1",
+      "item": "6f473927.json",
+      "correct": false,
+      "verified_retained_check": false
+    },
+    {
+      "id": "T060",
+      "model": "DeepSeek-R1",
+      "item": "a5313dff.json",
+      "correct": true,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 3,
+        "source_check_lines": [
+          849,
+          856
+        ],
+        "measurement": "cell",
+        "output_position_zero_based": [
+          11,
+          8
+        ],
+        "retained_prediction": 1,
+        "demonstrated_output": 0,
+        "coded_program": {
+          "name": "horizontal_fill",
+          "foreground": 1,
+          "matching": true
+        },
+        "procedure_output": "|000222220000|000211120000|000212122220|000211121120|000222221120|000211121120|000212122220|000211120000|000222220000|000000022222|000000021112|000000021212|"
+      }
+    },
+    {
+      "id": "T062",
+      "model": "DeepSeek-R1",
+      "item": "9a4bb226.json",
+      "correct": true,
+      "verified_retained_check": false
+    },
+    {
+      "id": "T064",
+      "model": "DeepSeek-R1",
+      "item": "ff28f65a.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 4,
+        "source_check_lines": [
+          1663,
+          1670
+        ],
+        "coded_program": {
+          "name": "block_position_bins"
+        },
+        "output_position_zero_based": [
+          0,
+          2
+        ],
+        "retained_prediction": 0,
+        "demonstrated_output": 1,
+        "procedure_output": "|100|000|010|",
+        "measurement": "cell"
+      }
+    },
+    {
+      "id": "T071",
+      "model": "DeepSeek-R1",
+      "item": "a1570a43.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 1,
+        "source_check_lines": [
+          87,
+          95
+        ],
+        "measurement": "row_twos",
+        "output_position_zero_based": 1,
+        "retained_prediction": 2,
+        "demonstrated_output": 1,
+        "coded_program": {
+          "name": "centered_rows"
+        },
+        "procedure_output": "|3002003|0022000|0222220|0002000|0022000|0000000|3000003|"
+      }
+    },
+    {
+      "id": "T081",
+      "model": "DeepSeek-R1",
+      "item": "31aa019c.json",
+      "correct": true,
+      "verified_retained_check": false
+    },
+    {
+      "id": "T084",
+      "model": "DeepSeek-R1",
+      "item": "c48954c1.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 2,
+        "source_check_lines": [
+          528,
+          539
+        ],
+        "measurement": "cell",
+        "output_position_zero_based": [
+          0,
+          0
+        ],
+        "retained_prediction": 7,
+        "demonstrated_output": 4,
+        "coded_program": {
+          "name": "nine_tiles",
+          "alternate_triplets": true
+        },
+        "procedure_output": "|714474714|461167461|716617716|716617716|461167461|714474714|714474714|461167461|716617716|"
+      }
+    },
+    {
+      "id": "T086",
+      "model": "DeepSeek-R1",
+      "item": "2204b7a8.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 1,
+        "source_check_lines": [
+          860,
+          873
+        ],
+        "measurement": "cell",
+        "output_position_zero_based": [
+          1,
+          6
+        ],
+        "retained_prediction": 1,
+        "demonstrated_output": 2,
+        "coded_program": {
+          "name": "border_recolor"
+        },
+        "procedure_output": "|1000000002|1000001002|1000000002|1000000002|1000100002|1000000002|1020000002|1000000002|1000000002|1000000002|"
+      }
+    },
+    {
+      "id": "T087",
+      "model": "DeepSeek-R1",
+      "item": "a5313dff.json",
+      "correct": false,
+      "verified_retained_check": false
+    },
+    {
+      "id": "T088",
+      "model": "DeepSeek-R1",
+      "item": "b8825c91.json",
+      "correct": false,
+      "verified_retained_check": false
+    },
+    {
+      "id": "T089",
+      "model": "DeepSeek-R1",
+      "item": "ff28f65a.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 5,
+        "source_check_lines": [
+          1125,
+          1138
+        ],
+        "measurement": "zero_corners_claim",
+        "output_position_zero_based": [
+          0,
+          2
+        ],
+        "retained_prediction": 1,
+        "demonstrated_output": 0,
+        "coded_program": null,
+        "procedure_output": null
+      }
+    },
+    {
+      "id": "T095",
+      "model": "DeepSeek-R1",
+      "item": "ff28f65a.json",
+      "correct": true,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 4,
+        "source_check_lines": [
+          1375,
+          1385
+        ],
+        "measurement": "cell",
+        "output_position_zero_based": [
+          2,
+          1
+        ],
+        "retained_prediction": 1,
+        "demonstrated_output": 0,
+        "coded_program": {
+          "name": "block_position_bins",
+          "normalized": false
+        },
+        "procedure_output": "|100|000|010|"
+      }
+    },
+    {
+      "id": "A006",
+      "model": "GLM-4.5-Air",
+      "item": "94f9d214.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 2,
+        "coded_program": {
+          "name": "column_summary"
+        },
+        "output_position_zero_based": [
+          1,
+          0
+        ],
+        "retained_prediction": 0,
+        "demonstrated_output": 2,
+        "procedure_output": "|2222|0000|0000|0000|",
+        "measurement": "cell",
+        "source_check_lines": [
+          1652,
+          1660
+        ]
+      }
+    },
+    {
+      "id": "A016",
+      "model": "GLM-4.5-Air",
+      "item": "17cae0c1.json",
+      "correct": false,
+      "verified_retained_check": false
+    },
+    {
+      "id": "A018",
+      "model": "GLM-4.5-Air",
+      "item": "af24b4cc.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 3,
+        "coded_program": {
+          "name": "grouped_columns"
+        },
+        "output_position_zero_based": [
+          2,
+          3
+        ],
+        "retained_prediction": 3,
+        "demonstrated_output": 1,
+        "procedure_output": "|00000|03870|03230|00000|",
+        "measurement": "cell",
+        "source_check_lines": [
+          980,
+          987
+        ]
+      }
+    },
+    {
+      "id": "A019",
+      "model": "GLM-4.5-Air",
+      "item": "8d5021e8.json",
+      "correct": true,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 3,
+        "source_check_lines": [
+          601,
+          617
+        ],
+        "measurement": "cell",
+        "output_position_zero_based": [
+          0,
+          2
+        ],
+        "retained_prediction": 0,
+        "demonstrated_output": 5,
+        "coded_program": {
+          "name": "triplet_tiles"
+        },
+        "procedure_output": "|0500|5005|0500|0500|5005|0500|0500|5005|0500|"
+      }
+    },
+    {
+      "id": "A021",
+      "model": "GLM-4.5-Air",
+      "item": "54d9e175.json",
+      "correct": false,
+      "verified_retained_check": false
+    },
+    {
+      "id": "A023",
+      "model": "GLM-4.5-Air",
+      "item": "8d5021e8.json",
+      "correct": false,
+      "verified_retained_check": false
+    },
+    {
+      "id": "A024",
+      "model": "GLM-4.5-Air",
+      "item": "af24b4cc.json",
+      "correct": true,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 1,
+        "source_check_lines": [
+          818,
+          839
+        ],
+        "measurement": "cell",
+        "output_position_zero_based": [
+          1,
+          3
+        ],
+        "retained_prediction": 9,
+        "demonstrated_output": 7,
+        "coded_program": {
+          "name": "grouped_columns",
+          "mode": false
+        },
+        "procedure_output": "|00000|03690|02510|00000|"
+      }
+    },
+    {
+      "id": "B001",
+      "model": "QwQ-32B",
+      "item": "12422b43.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 2,
+        "coded_program": {
+          "name": "prefix_row_cycle",
+          "first_three": true
+        },
+        "output_position_zero_based": [
+          3,
+          2
+        ],
+        "retained_prediction": 8,
+        "demonstrated_output": 3,
+        "procedure_output": "|5088000|5007000|5004400|0088000|0007000|0004400|0088000|0007000|",
+        "measurement": "cell",
+        "source_check_lines": [
+          401,
+          407
+        ]
+      }
+    },
+    {
+      "id": "B004",
+      "model": "QwQ-32B",
+      "item": "feca6190.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 1,
+        "source_check_lines": [
+          1194,
+          1204
+        ],
+        "measurement": "cell",
+        "output_position_zero_based": [
+          9,
+          0
+        ],
+        "retained_prediction": 0,
+        "demonstrated_output": 1,
+        "coded_program": {
+          "name": "diagonal_string",
+          "clip_to_input": true
+        },
+        "procedure_output": "|0000000001|0000000010|0000000107|0000001070|0000010700|0000007000|0000070000|0000000000|0000000000|0000000000|"
+      }
+    },
+    {
+      "id": "B005",
+      "model": "QwQ-32B",
+      "item": "d4a91cb9.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 1,
+        "coded_program": {
+          "name": "shifted_path_columns"
+        },
+        "output_position_zero_based": [
+          0,
+          1
+        ],
+        "retained_prediction": 4,
+        "demonstrated_output": 0,
+        "procedure_output": "|040000000000|040000000000|080000000000|400000000000|400000000000|400000000000|400000000000|400000000000|444444444200|400000000000|",
+        "measurement": "cell",
+        "source_check_lines": [
+          691,
+          700
+        ]
+      }
+    },
+    {
+      "id": "B006",
+      "model": "QwQ-32B",
+      "item": "6150a2bd.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 2,
+        "source_check_lines": [
+          1645,
+          1655
+        ],
+        "measurement": "cell",
+        "output_position_zero_based": [
+          1,
+          2
+        ],
+        "retained_prediction": 0,
+        "demonstrated_output": 1,
+        "coded_program": {
+          "name": "subtract_first"
+        },
+        "procedure_output": "|000|000|000|"
+      }
+    },
+    {
+      "id": "B011",
+      "model": "QwQ-32B",
+      "item": "91714a58.json",
+      "correct": true,
+      "verified_retained_check": false
+    },
+    {
+      "id": "B012",
+      "model": "QwQ-32B",
+      "item": "f8ff0b80.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 1,
+        "coded_program": {
+          "name": "fixed_columns"
+        },
+        "output_position_zero_based": [
+          2,
+          0
+        ],
+        "retained_prediction": 2,
+        "demonstrated_output": 8,
+        "procedure_output": "|3|3|2|",
+        "measurement": "cell",
+        "source_check_lines": [
+          915,
+          921
+        ]
+      }
+    },
+    {
+      "id": "B013",
+      "model": "QwQ-32B",
+      "item": "99fa7670.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 1,
+        "source_check_lines": [
+          1280,
+          1298
+        ],
+        "measurement": "cell",
+        "output_position_zero_based": [
+          2,
+          2
+        ],
+        "retained_prediction": 2,
+        "demonstrated_output": 0,
+        "coded_program": {
+          "name": "rightward_carry",
+          "two_stage": true
+        },
+        "procedure_output": "|000000|002222|002222|033333|033333|033333|"
+      }
+    },
+    {
+      "id": "B017",
+      "model": "QwQ-32B",
+      "item": "12422b43.json",
+      "correct": true,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 2,
+        "source_check_lines": [
+          645,
+          665
+        ],
+        "measurement": "cell",
+        "output_position_zero_based": [
+          4,
+          2
+        ],
+        "retained_prediction": 8,
+        "demonstrated_output": 1,
+        "coded_program": {
+          "name": "prefix_row_cycle"
+        },
+        "procedure_output": "|5088000|5007000|5004400|0033000|0088000|0007000|0004400|0088000|"
+      }
+    },
+    {
+      "id": "B018",
+      "model": "QwQ-32B",
+      "item": "59341089.json",
+      "correct": false,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 2,
+        "coded_program": {
+          "name": "alternating_row_tiles",
+          "plain": true
+        },
+        "output_position_zero_based": [
+          0,
+          0
+        ],
+        "retained_prediction": 7,
+        "demonstrated_output": 8,
+        "procedure_output": "|778778778778|588588588588|588588588588|",
+        "measurement": "cell",
+        "source_check_lines": [
+          88,
+          93
+        ]
+      }
+    },
+    {
+      "id": "B019",
+      "model": "QwQ-32B",
+      "item": "91714a58.json",
+      "correct": false,
+      "verified_retained_check": false
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "sample": "repeated_R1",
+    "human_responses": 1159,
+    "model_responses": 997,
+    "problems": 100,
+    "models": 1,
+    "human": 0.026665494245719037,
+    "model": -0.3002219397581754,
+    "human_interval": [
+      -0.08947284709052586,
+      0.14280383558196394
+    ],
+    "model_interval": [
+      -0.43733292537870005,
+      -0.1631109541376509
+    ],
+    "difference": -0.3268874340038944,
+    "low": -0.5190794509240497,
+    "high": -0.13469541708373906,
+    "covariance_rank": 2634,
+    "critical_degrees_of_freedom": 99,
+    "reference": "Participant and position effects use all human first attempts. Correctness on unmatched problems is a separate predictor within each ARC partition.",
+    "comparison": "Correct and incorrect responses from the same model on the same problem."
+  },
+  {
+    "sample": "six_model_collection",
+    "human_responses": 4091,
+    "model_responses": 2043,
+    "problems": 400,
+    "models": 6,
+    "human": -0.010451798820320211,
+    "model": -0.638247783178391,
+    "difference": -0.6277959843580708,
+    "low": -0.8740297633836916,
+    "high": -0.38156220533245,
+    "covariance_rank": 1754,
+    "critical_degrees_of_freedom": 399,
+    "reference": "Human problem, participant and position effects. Model problem and identity effects. Model log costs are standardized within model.",
+    "comparison": "Models with different outcomes on a common problem in the released six-model collection."
+  }
+]
