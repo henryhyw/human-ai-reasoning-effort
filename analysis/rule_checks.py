@@ -1,21 +1,35 @@
-"""Estimate linked contributions to the human–model cost of an error."""
+"""Measure further checks and verify predictions of stated rules."""
 
+import argparse
+import csv
 import json
+import re
+import sys
+import textwrap
+from hashlib import sha256
+from itertools import islice
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from first_answer_costs import nuisance_rank
 from scipy.stats import t
-from statistics_support import residualize
-from trace_canvas_work import cell_work, decode
 
-HERE = Path(__file__).resolve().parent
-DATA = HERE / "data"
-RESULTS = HERE / "results"
+from editing import cell_work, decode as decode_editor_grid
+from effort import nuisance_rank
+from procedures import HUMAN_RULES, MODEL_RULES, R1_RULES, decode, encode
+from source_files import MODEL_RESPONSES, fetch
+from statistics_support import residualize
+
+DATA = Path(__file__).resolve().parent / "data"
+RESULTS = DATA.parent / "results"
+
 
 HUMAN = ("net", "edits_undone_or_repeated", "edit_pace", "outside_edits", "after_grid")
+
+
 MODEL = ("after_mismatch", "other_before_grid", "after_grid")
+
+
 TERMS = (
     "fewer_net_cell_changes",
     "model_continues_after_mismatch",
@@ -85,7 +99,7 @@ def human_data():
         cut = saved.loc[ident, "first_final"]
         if not np.isclose(clocks[end], cut):
             assert cut == clocks[-1] and saved.loc[ident, "final_was_shown"]
-        matrices = [decode(v) for v in boards[: end + 1]]
+        matrices = [decode_editor_grid(v) for v in boards[: end + 1]]
         setup_actions = {
             "reset_grid",
             "copy_from_input",
@@ -367,7 +381,7 @@ def comparison(h, y, model, selected):
     )
 
 
-def main():
+def compare_drawing_and_checks():
     RESULTS.mkdir(exist_ok=True)
     process = DATA / "process"
     observations = pd.read_csv(process / "model_check_durations.csv")
@@ -415,5 +429,193 @@ def main():
     )
 
 
+def apply_rule(function, x, spec, examples):
+    try:
+        return function(x, examples=examples, **spec), None
+    except (AssertionError, ValueError, IndexError, KeyError) as error:
+        return None, type(error).__name__
+
+
+def verify_stated_rules():
+    RESULTS.mkdir(exist_ok=True)
+    tasks = json.loads((DATA / "tasks.json").read_text())
+    models = json.loads((DATA / "model_procedures.json").read_text())
+    humans = json.loads((DATA / "human_procedures.json").read_text())
+    counts = dict(
+        model_records=len(models),
+        model_example_predictions=0,
+        model_query_predictions=0,
+        human_records=len(humans),
+        human_assigned=0,
+        human_example_predictions=0,
+        human_query_predictions=0,
+    )
+    for human, records in [(False, models), (True, humans)]:
+        for row in records:
+            item = tasks[row["item"]]
+            examples = [
+                (decode(p["input"]), decode(p["output"])) for p in item["examples"]
+            ]
+            spec = row.get("coded_program")
+            if not spec:
+                continue
+            spec = dict(name=spec) if isinstance(spec, str) else spec
+            registry = (
+                HUMAN_RULES
+                if human
+                else R1_RULES
+                if row["id"].startswith("T")
+                else MODEL_RULES
+            )
+            function = registry[spec["name"]]
+            if human:
+                counts["human_assigned"] += 1
+            for index, (x, y) in enumerate(examples):
+                predicted, _ = apply_rule(function, x, spec, examples)
+                check = row["training_checks"][index]
+                if predicted is None:
+                    assert check["exact"] is None or row.get("procedure_scope"), (
+                        row.get("id", row.get("response_id"))
+                    )
+                    continue
+                assert encode(predicted) in check.get(
+                    "allowed_stated_predictions", [check.get("prediction")]
+                ), row.get("id", row.get("response_id"))
+                if check["exact"] is not None:
+                    assert bool(np.array_equal(predicted, y)) == check["exact"]
+                counts[
+                    "human_example_predictions"
+                    if human
+                    else "model_example_predictions"
+                ] += 1
+            predicted, _ = apply_rule(function, decode(item["query"]), spec, examples)
+            if predicted is not None and row.get("query_prediction") is not None:
+                assert encode(predicted) == row["query_prediction"]
+                counts[
+                    "human_query_predictions" if human else "model_query_predictions"
+                ] += 1
+    census = json.loads((DATA / "retained_checks.json").read_text())
+    verified = 0
+    for row in census["rows"]:
+        if not row["verified_retained_check"]:
+            continue
+        witness = row["witness"]
+        example = tasks[row["item"]]["examples"][witness["example_number"] - 1]
+        x, y = decode(example["input"]), decode(example["output"])
+        measurement = witness["measurement"]
+        position = witness["output_position_zero_based"]
+        spec = witness["coded_program"]
+        if measurement == "row2_column3_claim":
+            prediction = int(x[0, 1])
+            actual = int(y[1, 2])
+        elif measurement == "zero_corners_claim":
+            assert x[0, 0] == x[0, -1] == 0
+            prediction = 1
+            actual = int(y[0, 2])
+        else:
+            registry = R1_RULES if row["id"].startswith("T") else MODEL_RULES
+            out = registry[spec["name"]](x, **spec)
+            if measurement == "width":
+                prediction, actual = out.shape[1], y.shape[1]
+            elif measurement == "row_twos":
+                prediction, actual = (
+                    int((out[position] == 2).sum()),
+                    int((y[position] == 2).sum()),
+                )
+            else:
+                prediction, actual = int(out[tuple(position)]), int(y[tuple(position)])
+        assert (
+            prediction == witness["retained_prediction"]
+            and actual == witness["demonstrated_output"]
+            and prediction != actual
+        )
+        verified += 1
+    counts["verified_retained_discrepancies"] = verified
+    assert verified == 33 and counts["human_assigned"] == 340
+    (RESULTS / "procedure_replay.json").write_text(json.dumps(counts, indent=2) + "\n")
+
+
+INDEX = Path(__file__).resolve().parent / "data/process/model_trace_index.csv"
+
+
+def numbered_lines(text, keep_whitespace=False):
+    lines = (
+        line
+        for paragraph in text.split("\n")
+        for line in (
+            textwrap.wrap(
+                paragraph,
+                width=110,
+                replace_whitespace=False,
+                drop_whitespace=not keep_whitespace,
+            )
+            or [""]
+        )
+    )
+    return "".join(f"L{number:04d}  {line}\n" for number, line in enumerate(lines, 1))
+
+
+def numbered_units(text):
+    """Number the sentences and list entries used for additional checks."""
+    units = []
+    for paragraph in re.finditer(r"\S[\s\S]*?(?=\n\s*\n|\Z)", text):
+        start = paragraph.start()
+        for boundary in re.finditer(
+            r"(?<=[.!?])\s+(?=[A-Z])|\n(?=\s*[-*#])|\Z", paragraph.group()
+        ):
+            end = paragraph.start() + boundary.start()
+            unit = " ".join(text[start:end].split())
+            if unit:
+                units.append(unit)
+            start = paragraph.start() + boundary.end()
+    return "".join(f"U{number:04d}  {unit}\n" for number, unit in enumerate(units, 1))
+
+
+def source_record(identifier):
+    with INDEX.open(newline="", encoding="utf-8") as file:
+        source = next(
+            (entry for entry in csv.DictReader(file) if entry["trace"] == identifier),
+            None,
+        )
+    if source is None:
+        raise ValueError(
+            f"Unknown record {identifier}. See {INDEX.name} for record IDs."
+        )
+    file_path = fetch(source["file"], MODEL_RESPONSES)
+    csv.field_size_limit(10_000_000)
+    with file_path.open(newline="", encoding="utf-8") as file:
+        row = int(source["row"])
+        record = next(islice(csv.DictReader(file), row, row + 1))
+    reasoning, answer = record["reasoning_trace"], record["final_response"]
+    if source["sample"]:
+        sample = int(source["sample"])
+        reasoning = json.loads(reasoning)[sample] or ""
+        answer = json.loads(answer)[sample] or ""
+        text = (
+            f"TRACE {identifier}\n=== REASONING (line-numbered) ===\n"
+            + numbered_lines(reasoning)
+            + f"\n=== FINAL RESPONSE ===\n{answer}\n"
+        )
+    elif source["numbered_sha256"]:
+        text = numbered_lines(
+            f"=== REASONING ===\n{reasoning}\n=== FINAL RESPONSE ===\n{answer}",
+            keep_whitespace=True,
+        )
+    else:
+        return numbered_units(reasoning)
+    if sha256(text.encode()).hexdigest() != source["numbered_sha256"]:
+        raise ValueError(
+            f"The numbered text for {identifier} differs from the annotation source."
+        )
+    return text
+
+
+def print_source_record():
+    parser = argparse.ArgumentParser(description="Print a numbered model response.")
+    parser.add_argument("record", help="An annotation record ID, such as T021")
+    args = parser.parse_args()
+    sys.stdout.write(source_record(args.record))
+
+
 if __name__ == "__main__":
-    main()
+    print_source_record()

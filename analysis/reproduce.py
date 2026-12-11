@@ -1,39 +1,34 @@
-"""Rebuild the estimates and figures from the records in this package."""
+"""Run the analyses and write the estimates to analysis/results."""
 
-from pathlib import Path
-from subprocess import run
-from sys import executable
-
-ANALYSIS = Path(__file__).resolve().parent
-
-ANALYSES = (
-    "first_answer_costs",
-    "repeated_model_costs",
-    "effort_by_difficulty",
-    "trace_canvas_work",
-    "compare_grid_milestone_effort",
-    "compare_same_size_grids",
-    "editing_by_drawing_demand",
-    "effort_gap_by_drawing_demand",
-    "compare_matched_rule_checks",
-    "replay_procedures",
-    "intuit_costs",
-    "larc_phase_comparison",
+from confidence import compare_confidence
+from editing import compare_edits_by_demand, compare_gap_by_demand, measure_editing
+from effort import (
+    RESULTS,
+    compare_answer_costs,
+    compare_by_difficulty,
+    compare_repeated_models,
+    compare_verbal_answers,
+    describe_puzzle_effort,
 )
-
-FIGURES = (
-    "draw_task_and_effort",
-    "draw_effort_comparison",
-    "draw_reasoning_process",
-    "draw_paired_frame_errors",
-)
+from grid_effort import compare_comparable_grids, compare_grid_completion
+from rule_checks import compare_drawing_and_checks, verify_stated_rules
 
 
 def main():
-    for name in ANALYSES + FIGURES:
-        script = ANALYSIS / f"{name}.py"
-        print(f"Running {script.name}", flush=True)
-        run([executable, str(script)], check=True)
+    RESULTS.mkdir(exist_ok=True)
+    compare_answer_costs()
+    compare_repeated_models()
+    compare_by_difficulty()
+    describe_puzzle_effort()
+    measure_editing()
+    compare_grid_completion()
+    compare_comparable_grids()
+    compare_edits_by_demand()
+    compare_gap_by_demand()
+    compare_drawing_and_checks()
+    verify_stated_rules()
+    compare_verbal_answers()
+    compare_confidence()
 
 
 if __name__ == "__main__":

@@ -5,5 +5,3 @@ __pycache__/
 .DS_Store
 /analysis/source_data/
 /analysis/results/
-/analysis/figures/
-/analysis/tables/
