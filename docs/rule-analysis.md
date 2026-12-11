@@ -1,5 +1,7 @@
 # Rule checks and stated rules
 
+We used OpenAI's [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra) to help identify checks in model responses and translate stated rules into procedures that could be run on grids.
+
 ## Time spent checking a rule
 
 A check applies a candidate rule to a worked example and compares its predicted output with the one shown. Figure 3d counts further tests of the same rule after the model reports a specific mismatch. The count includes later returns to that rule. It stops when the model revises or sets aside the rule, or writes the complete grid it eventually submits. If the model gives the grid only in the final answer, the count ends with the reasoning. Overlapping passages count once.
