@@ -12,10 +12,6 @@ EDITING_DATA = {
         "https://zenodo.org/records/18177487/files/CogARC-dataRepository.zip?download=1",
         "eb6c5f7522d5b5e593439da6a709dee22db30be7e1873f9e16437f802b0da122",
     ),
-    "LARC.zip": (
-        "https://codeload.github.com/samacqua/LARC/zip/068abeaa4563c2ff56cd5276e09fd99e8c17cfec",
-        "88304417d82e4c65609ccfb500a83683f07dc87050fa65343599ccc86a317dbc",
-    ),
 }
 
 MODEL_RESPONSES = {
