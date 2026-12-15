@@ -1995,7 +1995,7 @@
     ],
     "demonstrated_example_conflict": true,
     "query_prediction": "|101|000|010|",
-    "final_grid_matches_program": false,
+    "final_grid_matches_program": true,
     "model": "DeepSeek-R1"
   },
   {

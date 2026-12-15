@@ -381,12 +381,37 @@ def comparison(h, y, model, selected):
     )
 
 
+def verify_check_intervals(observations):
+    """Recalculate both checking durations from disjoint token intervals."""
+    runs = observations.set_index("trace", verify_integrity=True)
+    spans = pd.read_csv(DATA / "process" / "check_intervals.csv").sort_values(
+        ["trace", "start_token"]
+    )
+    assert spans.trace.isin(runs.index).all()
+    assert spans.phase.isin(["initial", "return"]).all()
+    by_trace = spans.groupby("trace")
+    assert by_trace.trace_tokens.nunique().eq(1).all()
+    previous_end = by_trace.end_token.shift().fillna(0)
+    assert (spans.start_token >= previous_end).all()
+    assert (spans.end_token > spans.start_token).all()
+    assert (spans.end_token <= spans.trace_tokens).all()
+
+    scale = spans.trace.map(runs.native_total) / spans.trace_tokens
+    assert (spans.end_token * scale <= spans.trace.map(runs.prefix) + 1e-8).all()
+    spans["tokens"] = (spans.end_token - spans.start_token) * scale
+    counts = spans.groupby(["trace", "phase"]).tokens.sum().unstack(fill_value=0)
+    counts = counts.reindex(runs.index, fill_value=0)
+    np.testing.assert_allclose(counts["initial"], runs.same_rule_after_conflict)
+    np.testing.assert_allclose(counts["return"], runs.return_after_conflict)
+    np.testing.assert_allclose(counts.sum(axis=1), runs.detailed_mismatch)
+
+
 def compare_drawing_and_checks():
     RESULTS.mkdir(exist_ok=True)
     process = DATA / "process"
     observations = pd.read_csv(process / "model_check_durations.csv")
     scales = json.loads((process / "model_cost_scales.json").read_text())
-    assert observations.trace.is_unique
+    verify_check_intervals(observations)
     assert observations.detailed_mismatch.between(0, observations.prefix).all()
     assert observations.prefix.between(1, observations.native_total + 1e-8).all()
 
@@ -434,6 +459,114 @@ def apply_rule(function, x, spec, examples):
         return function(x, examples=examples, **spec), None
     except (AssertionError, ValueError, IndexError, KeyError) as error:
         return None, type(error).__name__
+
+
+def compare_edits_for_predictive_rules(humans, tasks):
+    """Compare net cell changes when the stated rule gets every output right."""
+    eligible = []
+    for row in humans:
+        task = tasks[row["item"]]
+        checks = row.get("training_checks", [])
+        fits = len(checks) == len(task["examples"]) and all(
+            check["exact"] is True for check in checks
+        )
+        if fits and row.get("query_prediction") == task["target"]:
+            eligible.append(row["response_id"])
+
+    edits = pd.read_csv(RESULTS / "harc_canvas_work.csv").set_index(
+        "response_id", verify_integrity=True
+    )
+    selected = edits.loc[eligible]
+    means = selected.groupby(["item", "correct"]).net_cells.mean().unstack().dropna()
+    counts = selected[selected.item.isin(means.index)].correct.value_counts()
+    return {
+        "puzzles": len(means),
+        "correct_submissions": int(counts[1]),
+        "incorrect_submissions": int(counts[0]),
+        "fewer_net_changes_on_errors": int((means[0] < means[1]).sum()),
+        "more_net_changes_on_errors": int((means[0] > means[1]).sum()),
+        "equal_net_changes": int((means[0] == means[1]).sum()),
+    }
+
+
+def submission_outcomes(models):
+    """Look up test outcomes in the released runs indexed by each annotation."""
+    index = pd.read_csv(INDEX, dtype=str, keep_default_na=False).set_index("trace")
+    r1 = pd.read_csv(DATA / "repeated_r1.csv", dtype=str).set_index(["item", "sample"])
+    repeats = pd.read_csv(DATA / "model_repeat_responses.csv", dtype=str).set_index(
+        ["model", "row"]
+    )
+    outcomes = {}
+    for record in models:
+        key = record["id"]
+        source = index.loc[key]
+        item = record["item"]
+        if source["sample"]:
+            run = r1.loc[(item, source["sample"])]
+            if record.get("query_prediction") is not None:
+                assert (run.answer == record["query_prediction"]) == record[
+                    "final_grid_matches_program"
+                ]
+        else:
+            run = repeats.loc[(record["model"], source["row"])]
+            assert run["item"] == item
+        outcomes[key] = run.correct == "1"
+    return outcomes
+
+
+def rule_and_answer_counts(humans, models, tasks, reviewed):
+    """Cross-tabulate example fit and the three test grids in Figure 4."""
+    outcomes = submission_outcomes(models)
+    retained = {r["id"] for r in reviewed if r["verified_retained_check"]}
+    for row in reviewed:
+        assert outcomes[row["id"]] == row["correct"]
+
+    # Which grids agree? The key is (submission correct, rule correct, same grid).
+    patterns = {
+        (True, True, True): "all_agree",
+        (True, False, False): "submission_only",
+        (False, True, False): "prediction_only",
+        (False, False, True): "same_wrong",
+        (False, False, False): "all_differ",
+    }
+    result = {}
+    correct_with_conflict = []
+    for group, records in [("people", humans), ("models", models)]:
+        table = {name: {"fit": 0, "conflict": 0} for name in patterns.values()}
+        missing = {"correct": 0, "incorrect": 0}
+        for record in records:
+            task = tasks[record["item"]]
+            target = task["target"]
+            prediction = record.get("query_prediction")
+            checks = record.get("training_checks", [])
+            matches = [c["exact"] for c in checks]
+            fit = len(matches) == len(task["examples"]) and all(matches)
+            conflict = False in matches or record.get("id") in retained
+            assert not (fit and conflict)
+
+            if group == "people":
+                submitted = record["submitted_grid"]
+                correct, same = submitted == target, prediction == submitted
+            else:
+                correct = outcomes[record["id"]]
+                same = record.get("final_grid_matches_program")
+            if prediction is None or same is None or not (fit or conflict):
+                missing["correct" if correct else "incorrect"] += 1
+                continue
+
+            pattern = patterns[correct, prediction == target, same]
+            table[pattern]["fit" if fit else "conflict"] += 1
+            if group == "models" and pattern == "all_agree" and conflict:
+                correct_with_conflict.append(record["id"])
+
+        result[group] = {"classified": table, "unclassified": missing}
+    result["correct_model_answers_with_example_conflicts"] = {
+        "responses": sorted(correct_with_conflict),
+        "same_error_reported_during_reasoning": sorted(
+            retained.intersection(correct_with_conflict)
+        ),
+    }
+    return result
 
 
 def verify_stated_rules():
@@ -530,8 +663,14 @@ def verify_stated_rules():
             and prediction != actual
         )
         verified += 1
+    counts["rule_and_answer_counts"] = rule_and_answer_counts(
+        humans, models, tasks, census["rows"]
+    )
     counts["verified_retained_discrepancies"] = verified
     assert verified == 33 and counts["human_assigned"] == 340
+    counts["editing_with_correct_rule_predictions"] = (
+        compare_edits_for_predictive_rules(humans, tasks)
+    )
     (RESULTS / "procedure_replay.json").write_text(json.dumps(counts, indent=2) + "\n")
 
 

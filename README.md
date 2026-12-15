@@ -22,7 +22,7 @@ Results are written as CSV or JSON files in `analysis/results/`. The first run d
 | Human editing work and construction demand | [editing.py](analysis/editing.py) |
 | Contributions of construction and checking, and tests of stated rules | [rule_checks.py](analysis/rule_checks.py) |
 
-The main effort estimates are in `first_answer_costs.json`. Its `estimates` block uses correct minus incorrect. The paper reports the reverse, so a positive value in the paper indicates greater effort on incorrect answers.
+The `estimates` block in `first_answer_costs.json` reports correct minus incorrect. To obtain the incorrect-minus-correct contrasts in Figure 2a, reverse the signs of the estimates and interval endpoints and exchange the lower and upper bounds.
 
 ## Data and documentation
 
