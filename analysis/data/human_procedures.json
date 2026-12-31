@@ -1056,7 +1056,22 @@
     "item": "6150a2bd.json",
     "description": "Flip image over center",
     "submitted_grid": "|004|086|536|",
-    "coded_program": null
+    "coded_program": {
+      "name": "half_turn"
+    },
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|005|073|833|",
+        "exact": true
+      },
+      {
+        "example": 1,
+        "prediction": "|000|001|255|",
+        "exact": true
+      }
+    ],
+    "query_prediction": "|004|086|536|"
   },
   {
     "response_id": "17d6ce7949b7bef3d02e19b0d67d5827_59341089.json",
@@ -1559,7 +1574,27 @@
     "item": "7468f01a.json",
     "description": "I thought the rule was just to copy it over to the new one, but I should have changed it only to the dimensions of the colored area.",
     "submitted_grid": "|00000000000000000|00000000000000000|00000000000000000|00011118111000000|00011111881000000|00011111111000000|00088811111000000|00011111111000000|00011888111000000|00011111111000000|00000000000000000|00000000000000000|00000000000000000|00000000000000000|00000000000000000|00000000000000000|00000000000000000|",
-    "coded_program": null
+    "coded_program": {
+      "name": "unchanged"
+    },
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|000000000000000|000000000000000|000000000000000|000000000000000|000000000000000|008888882800000|008228888800000|008822888800000|008888888800000|000000000000000|",
+        "exact": false
+      },
+      {
+        "example": 1,
+        "prediction": "|0000000000000000|0004444400000000|0004444400000000|0004114400000000|0004411400000000|0004414400000000|0000000000000000|0000000000000000|0000000000000000|0000000000000000|0000000000000000|0000000000000000|",
+        "exact": false
+      },
+      {
+        "example": 2,
+        "prediction": "|00000000000000000|00000000000000000|00000000000000000|00000000000000000|00000000000000000|00000000000000000|00000000000000000|00666366000000000|00633366000000000|00666636000000000|00666636000000000|00000000000000000|00000000000000000|00000000000000000|00000000000000000|",
+        "exact": false
+      }
+    ],
+    "query_prediction": "|00000000000000000|00000000000000000|00000000000000000|00011118111000000|00011111881000000|00011111111000000|00088811111000000|00011111111000000|00011888111000000|00011111111000000|00000000000000000|00000000000000000|00000000000000000|00000000000000000|00000000000000000|00000000000000000|00000000000000000|"
   },
   {
     "response_id": "2025eb689cc6a1f4db636ca6f6710fc3_d4469b4b.json",
@@ -1606,8 +1641,28 @@
     "response_id": "2123a17da297fccbe7e2623903b25517_7f4411dc.json",
     "item": "7f4411dc.json",
     "description": "copy just the main blocks, no extra bits",
-    "coded_program": null,
-    "submitted_grid": "|0000000000|0000000000|0888000000|0888000000|0000000000|0000888880|0000888880|0000888880|0000000000|0000000000|"
+    "coded_program": {
+      "name": "rectangle_cores"
+    },
+    "submitted_grid": "|0000000000|0000000000|0888000000|0888000000|0000000000|0000888880|0000888880|0000888880|0000000000|0000000000|",
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|0000000077777|0000000077777|0000000077777|0077770000000|0077770000000|0077770000000|0000000000000|0000000000000|0000000077700|0000000077700|0000000000000|0000000000000|0000000000000|",
+        "exact": true
+      },
+      {
+        "example": 1,
+        "prediction": "|00000000000000000|00000000000000000|00000000000666000|00000000000666000|00000000000000000|00066660000000000|00066660000000000|00066660000000000|00000000000000000|00000000000000000|00000000066666000|00000000066666000|00660000066666000|00660000000000000|00660000000000000|00000000000000000|00000000000000000|",
+        "exact": true
+      },
+      {
+        "example": 2,
+        "prediction": "|0000000|0000000|0555500|0555500|0555500|0000000|0000000|",
+        "exact": true
+      }
+    ],
+    "query_prediction": "|0000000000|0000000000|0888000000|0888000000|0000000000|0000888880|0000888880|0000888880|0000000000|0000000000|"
   },
   {
     "response_id": "2135afaba3a7c986f847be20f2bcb136_f8ff0b80.json",
@@ -1683,8 +1738,53 @@
     "response_id": "2135afaba3a7c986f847be20f2bcb136_ff28f65a.json",
     "item": "ff28f65a.json",
     "description": "However many squares are in the test input are placed in the other grid starting in the top left corner left to right skipping a block each time.",
-    "coded_program": null,
-    "submitted_grid": "|101|010|000|"
+    "coded_program": {
+      "name": "count_blocks_to_x"
+    },
+    "submitted_grid": "|101|010|000|",
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|100|000|000|",
+        "exact": true
+      },
+      {
+        "example": 1,
+        "prediction": "|101|000|000|",
+        "exact": true
+      },
+      {
+        "example": 2,
+        "prediction": "|101|010|000|",
+        "exact": true
+      },
+      {
+        "example": 3,
+        "prediction": "|101|000|000|",
+        "exact": true
+      },
+      {
+        "example": 4,
+        "prediction": "|100|000|000|",
+        "exact": true
+      },
+      {
+        "example": 5,
+        "prediction": "|101|010|100|",
+        "exact": true
+      },
+      {
+        "example": 6,
+        "prediction": "|101|010|101|",
+        "exact": true
+      },
+      {
+        "example": 7,
+        "prediction": "|101|010|100|",
+        "exact": true
+      }
+    ],
+    "query_prediction": "|101|010|000|"
   },
   {
     "response_id": "2204a682efe5fa9182c972e992355d99_1e0a9b12.json",
@@ -1786,8 +1886,33 @@
     "response_id": "25184258e23814286057d7f171261b1a_a1570a43.json",
     "item": "a1570a43.json",
     "description": "I moved the red figure by 2 cells in the only direction I could without touching green squares and edges of the board.",
-    "coded_program": null,
-    "submitted_grid": "|00000000|30000030|00200000|00220000|00222000|00222220|00200000|30000030|00000000|00000000|"
+    "coded_program": {
+      "name": "move_two"
+    },
+    "submitted_grid": "|00000000|30000030|00200000|00220000|00222000|00222220|00200000|30000030|00000000|00000000|",
+    "training_checks": [
+      {
+        "example": 0,
+        "exact": null,
+        "domain_issue": "No unique two-cell move clears the boundary and green markers"
+      },
+      {
+        "example": 1,
+        "prediction": "|000000000|030000030|000022200|002220000|002020000|002222000|000002000|030000030|000000000|",
+        "exact": true
+      },
+      {
+        "example": 2,
+        "prediction": "|0000000000|0300000300|0002200000|0022220000|0000222000|0000200000|0002200000|0300000300|0000000000|",
+        "exact": true
+      },
+      {
+        "example": 3,
+        "prediction": "|30000030|00000200|00022200|00020000|00222220|00020000|30000030|00000000|00000000|",
+        "exact": false
+      }
+    ],
+    "query_prediction": "|00000000|30000030|00200000|00220000|00222000|00222220|00200000|30000030|00000000|00000000|"
   },
   {
     "response_id": "258375c2da59f734e73aff5504397ed5_91714a58.json",
@@ -2044,8 +2169,33 @@
     "response_id": "2a9f88a280e5a494865b11e466663ff0_a1570a43.json",
     "item": "a1570a43.json",
     "description": "The red object moved to the center of the green blocks.",
-    "coded_program": null,
-    "submitted_grid": "|00000000|30000030|00200000|00220000|00222000|00222220|00200000|30000030|00000000|00000000|"
+    "coded_program": {
+      "name": "center_between_markers"
+    },
+    "submitted_grid": "|00000000|30000030|00200000|00220000|00222000|00222220|00200000|30000030|00000000|00000000|",
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|3000003|0002000|0022000|0222220|0020000|0022000|3000003|",
+        "exact": true
+      },
+      {
+        "example": 1,
+        "prediction": "|000000000|030000030|000022200|002220000|002020000|002222000|000002000|030000030|000000000|",
+        "exact": true
+      },
+      {
+        "example": 2,
+        "prediction": "|0000000000|0300000300|0002200000|0022220000|0000222000|0000200000|0002200000|0300000300|0000000000|",
+        "exact": true
+      },
+      {
+        "example": 3,
+        "prediction": "|30000030|00002000|00222000|00200000|02222200|00200000|30000030|00000000|00000000|",
+        "exact": true
+      }
+    ],
+    "query_prediction": "|00000000|30000030|02000000|02200000|02220000|02222200|02000000|30000030|00000000|00000000|"
   },
   {
     "response_id": "2b51f7c49cad5753db361b45f3060e2b_8d5021e8.json",
@@ -2373,8 +2523,28 @@
     "response_id": "31c9d60f1a463af7bac5180a9835f9f6_7f4411dc.json",
     "item": "7f4411dc.json",
     "description": "remove all the single dots and little blips on squares",
-    "coded_program": null,
-    "submitted_grid": "|0000000000|0000000000|0888000000|0888000000|0000000000|0008888880|0008888880|0008888880|0000000000|0000000000|"
+    "coded_program": {
+      "name": "rectangle_cores"
+    },
+    "submitted_grid": "|0000000000|0000000000|0888000000|0888000000|0000000000|0008888880|0008888880|0008888880|0000000000|0000000000|",
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|0000000077777|0000000077777|0000000077777|0077770000000|0077770000000|0077770000000|0000000000000|0000000000000|0000000077700|0000000077700|0000000000000|0000000000000|0000000000000|",
+        "exact": true
+      },
+      {
+        "example": 1,
+        "prediction": "|00000000000000000|00000000000000000|00000000000666000|00000000000666000|00000000000000000|00066660000000000|00066660000000000|00066660000000000|00000000000000000|00000000000000000|00000000066666000|00000000066666000|00660000066666000|00660000000000000|00660000000000000|00000000000000000|00000000000000000|",
+        "exact": true
+      },
+      {
+        "example": 2,
+        "prediction": "|0000000|0000000|0555500|0555500|0555500|0000000|0000000|",
+        "exact": true
+      }
+    ],
+    "query_prediction": "|0000000000|0000000000|0888000000|0888000000|0000000000|0000888880|0000888880|0000888880|0000000000|0000000000|"
   },
   {
     "response_id": "31fe7c2303adca3e32d8f6bbb86de530_6f473927.json",
@@ -3182,7 +3352,22 @@
     "item": "60c09cac.json",
     "description": "I was to make the test output match the test input.",
     "submitted_grid": "|00100|00100|06660|00160|00000|",
-    "coded_program": null
+    "coded_program": {
+      "name": "unchanged"
+    },
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|030|077|000|",
+        "exact": false
+      },
+      {
+        "example": 1,
+        "prediction": "|0080|0855|0005|0000|",
+        "exact": false
+      }
+    ],
+    "query_prediction": "|00100|00100|06660|00160|00000|"
   },
   {
     "response_id": "4305072a39e3e4f0a77e1c4738c2c2d1_c48954c1.json",
@@ -3243,8 +3428,23 @@
     "response_id": "4498e7fd3e811b883afa98ece42455c1_272f95fa.json",
     "item": "272f95fa.json",
     "description": "Just fill in colors into the new image with orange on top, then yellow, pink and green on the next line, and then blue on the bottom.",
-    "coded_program": null,
-    "submitted_grid": "|000822228000000|000822228000000|000822228000000|000822228000000|000822228000000|000822228000000|888888888888888|444866668333333|444866668333333|444866668333333|444866668333333|444866668333333|444866668333333|888888888888888|000811118000000|000811118000000|000811118000000|"
+    "coded_program": {
+      "name": "fixed_regions"
+    },
+    "submitted_grid": "|000822228000000|000822228000000|000822228000000|000822228000000|000822228000000|000822228000000|888888888888888|444866668333333|444866668333333|444866668333333|444866668333333|444866668333333|444866668333333|888888888888888|000811118000000|000811118000000|000811118000000|",
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|0000877777780000000|0000877777780000000|8888888888888888888|4444866666683333333|4444866666683333333|4444866666683333333|4444866666683333333|8888888888888888888|0000811111180000000|0000811111180000000|0000811111180000000|0000811111180000000|0000811111180000000|0000811111180000000|0000811111180000000|0000811111180000000|0000811111180000000|0000811111180000000|",
+        "exact": false
+      },
+      {
+        "example": 1,
+        "prediction": "|00877777780000|00877777780000|00877777780000|00877777780000|88888888888888|44866666683333|44866666683333|88888888888888|00811111180000|00811111180000|00811111180000|00811111180000|",
+        "exact": false
+      }
+    ],
+    "query_prediction": "|000877778000000|000877778000000|000877778000000|000877778000000|000877778000000|000877778000000|888888888888888|444866668333333|444866668333333|444866668333333|444866668333333|444866668333333|444866668333333|888888888888888|000811118000000|000811118000000|000811118000000|"
   },
   {
     "response_id": "44f806d8264a10e19e49ba7a25825994_a5313dff.json",
@@ -3377,7 +3577,32 @@
     "item": "94f9d214.json",
     "description": "Any square that was black in the blue and green portion was colored red in the output section",
     "submitted_grid": "|2000|0000|2020|0002|",
-    "coded_program": null
+    "coded_program": {
+      "name": "neither_vertical_half"
+    },
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|2220|0000|0000|0020|",
+        "exact": true
+      },
+      {
+        "example": 1,
+        "prediction": "|0000|2000|2000|0220|",
+        "exact": true
+      },
+      {
+        "example": 2,
+        "prediction": "|0000|0020|0002|0000|",
+        "exact": true
+      },
+      {
+        "example": 3,
+        "prediction": "|0000|0000|0200|0000|",
+        "exact": true
+      }
+    ],
+    "query_prediction": "|2000|0000|2020|0002|"
   },
   {
     "response_id": "48994222818d3cd44733034d7fa60c67_c59eb873.json",
@@ -3596,7 +3821,37 @@
     "item": "5b6cbef5.json",
     "description": "Based on color, follow the example output pattern. At the top quarter section, the pattern is on the sides, in the next one, it is on all four sections. In the third quarter, it is only on the sides, and in the last quarter, you make the pattern in the second and fourth sections.",
     "submitted_grid": "|0202000000000202|2202000000002202|2200000000002200|0002000000000002|0202020202020202|2202220222022202|2200220022002200|0002000200020002|0202000000000202|2202000000002202|2200000000002200|0002000000000002|0000020200000202|0000220200002202|0000220000002200|0000000200000002|",
-    "coded_program": null
+    "coded_program": {
+      "name": "fixed_tile_positions"
+    },
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|2002000000002002|2222000000002222|2002000000002002|0202000000000202|2002200220022002|2222222222222222|2002200220022002|0202020202020202|2002000000002002|2222000000002222|2002000000002002|0202000000000202|0000200200002002|0000222200002222|0000200200002002|0000020200000202|",
+        "exact": true
+      },
+      {
+        "example": 1,
+        "prediction": "|0001000000000001|0110000000000110|0000000000000000|0001000000000001|0001000100010001|0110011001100110|0000000000000000|0001000100010001|0001000000000001|0110000000000110|0000000000000000|0001000000000001|0000000100000001|0000011000000110|0000000000000000|0000000100000001|",
+        "exact": false
+      },
+      {
+        "example": 2,
+        "prediction": "|0000000000000000|4444000000004444|0440000000000440|4400000000004400|0000000000000000|4444444444444444|0440044004400440|4400440044004400|0000000000000000|4444000000004444|0440000000000440|4400000000004400|0000000000000000|0000444400004444|0000044000000440|0000440000004400|",
+        "exact": false
+      },
+      {
+        "example": 3,
+        "prediction": "|3303000000003303|3003000000003003|0003000000000003|3303000000003303|3303330333033303|3003300330033003|0003000300030003|3303330333033303|3303000000003303|3003000000003003|0003000000000003|3303000000003303|0000330300003303|0000300300003003|0000000300000003|0000330300003303|",
+        "exact": false
+      },
+      {
+        "example": 4,
+        "prediction": "|1010000000001010|1100000000001100|1111000000001111|1001000000001001|1010101010101010|1100110011001100|1111111111111111|1001100110011001|1010000000001010|1100000000001100|1111000000001111|1001000000001001|0000101000001010|0000110000001100|0000111100001111|0000100100001001|",
+        "exact": false
+      }
+    ],
+    "query_prediction": "|0202000000000202|2202000000002202|2200000000002200|0002000000000002|0202020202020202|2202220222022202|2200220022002200|0002000200020002|0202000000000202|2202000000002202|2200000000002200|0002000000000002|0000020200000202|0000220200002202|0000220000002200|0000000200000002|"
   },
   {
     "response_id": "4d51a0637f7cbee1dc9d189d2d37fa9b_5b6cbef5.json",
@@ -4076,8 +4331,28 @@
     "response_id": "559a93ee16491182c746993714b7785c_7f4411dc.json",
     "item": "7f4411dc.json",
     "description": "single cell color was deleted ",
-    "coded_program": null,
-    "submitted_grid": "|0000000000|0000000000|0888000000|0888000000|0000000000|0000888880|0000888880|0000888880|0000000000|0000000000|"
+    "coded_program": {
+      "name": "retain_components"
+    },
+    "submitted_grid": "|0000000000|0000000000|0888000000|0888000000|0000000000|0000888880|0000888880|0000888880|0000000000|0000000000|",
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|0000000077777|0000000077777|0000700077777|0077770000000|0077770000000|0077770000000|0000000000000|0000000000000|0000000077700|0000000077700|0000000000000|0000000000000|0000000000000|",
+        "exact": false
+      },
+      {
+        "example": 1,
+        "prediction": "|00000000000000000|00000000000060000|00000000000666000|00000000000666000|00006000000000000|00066660000000000|00066660000000000|00066660000000000|00000000000000000|00000000000006000|00000000066666000|00000000066666000|00660000066666000|00660000000000000|00660000000000000|00000000000000000|00000000000000000|",
+        "exact": false
+      },
+      {
+        "example": 2,
+        "prediction": "|0000000|0000000|0555500|0555500|0555550|0000000|0000000|",
+        "exact": false
+      }
+    ],
+    "query_prediction": "|0000000000|0800000000|0888000000|0888000000|0000000000|0000888888|0000888880|0000888880|0000000000|0000000000|"
   },
   {
     "response_id": "56b32c8c22bbec221d6689e995e194d7_1cf80156.json",
@@ -4294,8 +4569,28 @@
     "response_id": "5a53612936c46f1746ed9b2caec28307_2204b7a8.json",
     "item": "2204b7a8.json",
     "description": "View the grid in terms of halves based on the colored bars. Color half the inner tiles based on the closest bar color and the other half using the other bar color.",
-    "coded_program": null,
-    "submitted_grid": "|5500000004|5000040044|5000000004|5005000004|5000004004|5005000004|5000000004|5000500004|5050004004|5000000004|"
+    "coded_program": {
+      "name": "nearest_bar"
+    },
+    "submitted_grid": "|5500000004|5000040044|5000000004|5005000004|5000004004|5005000004|5000000004|5000500004|5050004004|5000000004|",
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|1000000002|1000002002|1000000002|1000000002|1000100002|1000000002|1010000002|1000000002|1000000002|1000000002|",
+        "exact": true
+      },
+      {
+        "example": 1,
+        "prediction": "|4444444444|0000000000|0400000400|0004000000|0000000000|0000000000|0000700000|0000000070|0000000000|7777777777|",
+        "exact": true
+      },
+      {
+        "example": 2,
+        "prediction": "|8888888888|0000000000|0000800000|0800000800|0000000000|0000000000|0900009000|0009000000|0000000000|9999999999|",
+        "exact": true
+      }
+    ],
+    "query_prediction": "|5500000004|5000040044|5000000004|5005000004|5000004004|5005000004|5000000004|5000500004|5050004004|5000000004|"
   },
   {
     "response_id": "5c8a3bdd860e01aa97ef1f87d066b48d_f25fbde4.json",
@@ -4336,8 +4631,53 @@
     "response_id": "5ce2b56ad88ba85e1d3ec99b46ebf978_ff28f65a.json",
     "item": "ff28f65a.json",
     "description": "The number of red squares in the input are what make the blue square number in the output but there is an order for the blue, so I followed the order and counted the red squares which were three and made the three blue squares in the same order from the example.",
-    "coded_program": null,
-    "submitted_grid": "|101|010|000|"
+    "coded_program": {
+      "name": "count_blocks_to_x"
+    },
+    "submitted_grid": "|101|010|000|",
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|100|000|000|",
+        "exact": true
+      },
+      {
+        "example": 1,
+        "prediction": "|101|000|000|",
+        "exact": true
+      },
+      {
+        "example": 2,
+        "prediction": "|101|010|000|",
+        "exact": true
+      },
+      {
+        "example": 3,
+        "prediction": "|101|000|000|",
+        "exact": true
+      },
+      {
+        "example": 4,
+        "prediction": "|100|000|000|",
+        "exact": true
+      },
+      {
+        "example": 5,
+        "prediction": "|101|010|100|",
+        "exact": true
+      },
+      {
+        "example": 6,
+        "prediction": "|101|010|101|",
+        "exact": true
+      },
+      {
+        "example": 7,
+        "prediction": "|101|010|100|",
+        "exact": true
+      }
+    ],
+    "query_prediction": "|101|010|000|"
   },
   {
     "response_id": "5ceaf89932280233189336e8c517ef9b_1e0a9b12.json",
@@ -5111,7 +5451,27 @@
     "item": "7468f01a.json",
     "description": "Remove all black squares",
     "submitted_grid": "|11118111|11111881|11111111|88811111|11111111|11888111|11111111|",
-    "coded_program": null
+    "coded_program": {
+      "name": "crop"
+    },
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|88888828|82288888|88228888|88888888|",
+        "exact": false
+      },
+      {
+        "example": 1,
+        "prediction": "|44444|44444|41144|44114|44144|",
+        "exact": false
+      },
+      {
+        "example": 2,
+        "prediction": "|666366|633366|666636|666636|",
+        "exact": false
+      }
+    ],
+    "query_prediction": "|11118111|11111881|11111111|88811111|11111111|11888111|11111111|"
   },
   {
     "response_id": "6d32307cbb1c37f7f7061e60d55561cf_54d9e175.json",
@@ -5911,8 +6271,24 @@
     "response_id": "7b1f4554bd5281b869e2275fc62f5736_272f95fa.json",
     "item": "272f95fa.json",
     "description": "light blue bars remain the same. filled with orange at the center top, then left to right squares are filled with yellow, red, green, then bottom center is blue",
-    "coded_program": null,
-    "submitted_grid": "|000877778000000|000877778000000|000877778000000|000877778000000|000877778000000|000877778000000|888888888888888|444866668333333|444866668333333|444866668333333|444866668333333|444866668333333|444866668333333|888888888888888|000811118000000|000811118000000|000811118000000|"
+    "coded_program": {
+      "name": "fixed_regions",
+      "middle": 2
+    },
+    "submitted_grid": "|000877778000000|000877778000000|000877778000000|000877778000000|000877778000000|000877778000000|888888888888888|444866668333333|444866668333333|444866668333333|444866668333333|444866668333333|444866668333333|888888888888888|000811118000000|000811118000000|000811118000000|",
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|0000877777780000000|0000877777780000000|8888888888888888888|4444822222283333333|4444822222283333333|4444822222283333333|4444822222283333333|8888888888888888888|0000811111180000000|0000811111180000000|0000811111180000000|0000811111180000000|0000811111180000000|0000811111180000000|0000811111180000000|0000811111180000000|0000811111180000000|0000811111180000000|",
+        "exact": false
+      },
+      {
+        "example": 1,
+        "prediction": "|00877777780000|00877777780000|00877777780000|00877777780000|88888888888888|44822222283333|44822222283333|88888888888888|00811111180000|00811111180000|00811111180000|00811111180000|",
+        "exact": false
+      }
+    ],
+    "query_prediction": "|000877778000000|000877778000000|000877778000000|000877778000000|000877778000000|000877778000000|888888888888888|444822228333333|444822228333333|444822228333333|444822228333333|444822228333333|444822228333333|888888888888888|000811118000000|000811118000000|000811118000000|"
   },
   {
     "response_id": "7b9a7c9e6c888314551746362304fc90_d4469b4b.json",
@@ -6197,8 +6573,23 @@
     "response_id": "7ed9ec4ca6d7e3c4e2289d79a830eed3_833dafe3.json",
     "item": "833dafe3.json",
     "description": "The output is four copies of the input, one for each corner.",
-    "coded_program": null,
-    "submitted_grid": "|9009009999009009|9009002112009009|9009002992009009|0009002992009000|1119012002109111|0009012002109000|0009012002109000|0000010000100000|0000010000100000|0009012002109000|0009012002109000|1119012002109111|0009002992009000|9009002992009009|9009002112009009|9009009999009009|"
+    "coded_program": {
+      "name": "four_copies"
+    },
+    "submitted_grid": "|9009009999009009|9009002112009009|9009002992009009|0009002992009000|1119012002109111|0009012002109000|0009012002109000|0000010000100000|0000010000100000|0009012002109000|0009012002109000|1119012002109111|0009002992009000|9009002992009009|9009002112009009|9009009999009009|",
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|300300|340340|342342|300300|340340|342342|",
+        "exact": false
+      },
+      {
+        "example": 1,
+        "prediction": "|06000600|46034603|46304630|43304330|06000600|46034603|46304630|43304330|",
+        "exact": false
+      }
+    ],
+    "query_prediction": "|0010000000100000|0210900002109000|0210900002109000|0210911102109111|9200900092009000|9200900992009009|1200900912009009|9900900999009009|0010000000100000|0210900002109000|0210900002109000|0210911102109111|9200900092009000|9200900992009009|1200900912009009|9900900999009009|"
   },
   {
     "response_id": "7f97df6135ce00ab31f79a95d15cf975_9c56f360.json",
@@ -8877,8 +9268,23 @@
     "response_id": "b4d78b9d499bce878b315ee4a1477af0_272f95fa.json",
     "item": "272f95fa.json",
     "description": "Identify all red squares in the grid. These red squares serve as the starting points for the red lines.\n\nFor each red square:\na. Extend a horizontal red line from the left edge of the red square until it reaches the right edge of the grid OR until it encounters another red square. This horizontal line should pass through the red square itself.\n\nb. Extend a vertical red line from the top edge of the red square until it reaches the bottom edge of the grid OR until it encounters another red square. This vertical line should pass through the red square itself.\n\nc. If the horizontal red line intersects another red square, stop extending the line at that point.\n\nd. If the vertical red line intersects another red square, stop extending the line at that point.\n\nIdentify all squares that are completely enclosed within the horizontal and vertical red lines drawn in step 2 for any of the red squares. These enclosed squares are the ones that will be colored blue.\n\nChange the color of all enclosed squares identified in step 3 to blue. This will complete the transformation process.\n\n",
-    "coded_program": null,
-    "submitted_grid": "|000811118000000|000811118000000|000811118000000|000811118000000|000811118000000|000811118000000|888888888888888|000800008000000|000800008000000|000800008000000|000800008000000|888888888888888|000811118000000|000811118000000|000811118000000|"
+    "coded_program": {
+      "name": "red_rays"
+    },
+    "submitted_grid": "|000811118000000|000811118000000|000811118000000|000811118000000|000811118000000|000811118000000|888888888888888|000800008000000|000800008000000|000800008000000|000800008000000|888888888888888|000811118000000|000811118000000|000811118000000|",
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|0000800000080000000|0000800000080000000|8888888888888888888|0000800000080000000|0000800000080000000|0000800000080000000|0000800000080000000|8888888888888888888|0000800000080000000|0000800000080000000|0000800000080000000|0000800000080000000|0000800000080000000|0000800000080000000|0000800000080000000|0000800000080000000|0000800000080000000|0000800000080000000|",
+        "exact": false
+      },
+      {
+        "example": 1,
+        "prediction": "|00800000080000|00800000080000|00800000080000|00800000080000|88888888888888|00800000080000|00800000080000|88888888888888|00800000080000|00800000080000|00800000080000|00800000080000|",
+        "exact": false
+      }
+    ],
+    "query_prediction": "|000800008000000|000800008000000|000800008000000|000800008000000|000800008000000|000800008000000|888888888888888|000800008000000|000800008000000|000800008000000|000800008000000|000800008000000|000800008000000|888888888888888|000800008000000|000800008000000|000800008000000|"
   },
   {
     "response_id": "b4d97dd14bcb2d4d0d05bd04928a7e2b_1e0a9b12.json",
@@ -9191,8 +9597,28 @@
     "response_id": "b953a6abeb1ce14c50948eecc2ed2980_575b1a71.json",
     "item": "575b1a71.json",
     "description": "First column is blue, second column is red, third column is green, fourth column is yellow",
-    "coded_program": null,
-    "submitted_grid": "|5553555555|5555555555|5555555555|1555555555|5555545555|5525555555|5525555555|1555555555|5555555555|1555545555|"
+    "coded_program": {
+      "name": "rank_zero_columns"
+    },
+    "submitted_grid": "|5553555555|5555555555|5555555555|1555555555|5555545555|5525555555|5525555555|1555555555|5555555555|1555545555|",
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|5555535555|5555555555|5555555555|5155535555|5555235555|5155255555|5155255555|5555555545|5155235545|5555555545|",
+        "exact": true
+      },
+      {
+        "example": 1,
+        "prediction": "|1555555355|5555555555|5555255555|5555555355|5555255555|5555555555|5555555555|5555255555|5555555545|5555255555|",
+        "exact": true
+      },
+      {
+        "example": 2,
+        "prediction": "|5555512555|5555555555|5555555555|5555555554|5555555554|5555555534|5555555555|5555552555|5555555554|5555555555|",
+        "exact": true
+      }
+    ],
+    "query_prediction": "|5553555555|5555555555|5555555555|1555555555|5555545555|5525555555|5525555555|1555555555|5555555555|1555545555|"
   },
   {
     "response_id": "b9d3dceebe1c4fd1f649004aa37859ef_31aa019c.json",
@@ -9846,7 +10272,27 @@
     "item": "7468f01a.json",
     "description": "Only copy the design. No black border.",
     "submitted_grid": "|11118111|11111881|11111111|88811111|11111111|11888111|11111111|",
-    "coded_program": null
+    "coded_program": {
+      "name": "crop"
+    },
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|88888828|82288888|88228888|88888888|",
+        "exact": false
+      },
+      {
+        "example": 1,
+        "prediction": "|44444|44444|41144|44114|44144|",
+        "exact": false
+      },
+      {
+        "example": 2,
+        "prediction": "|666366|633366|666636|666636|",
+        "exact": false
+      }
+    ],
+    "query_prediction": "|11118111|11111881|11111111|88811111|11111111|11888111|11111111|"
   },
   {
     "response_id": "cd433c4f94e5f6ea155aa3324d340775_feca6190.json",
@@ -9986,7 +10432,48 @@
     "item": "27a28665.json",
     "description": "The rule was to change the grid to a single square. If the black boxes in the test input are in the middle square of each side, I color my single square in the test output red. If the black squares in the test input are not in these positions, I color my single square dark blue.",
     "submitted_grid": "|1|",
-    "coded_program": null
+    "coded_program": {
+      "name": "cross_color",
+      "edge_centers": true
+    },
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|1|",
+        "exact": true
+      },
+      {
+        "example": 1,
+        "prediction": "|2|",
+        "exact": true
+      },
+      {
+        "example": 2,
+        "prediction": "|2|",
+        "exact": true
+      },
+      {
+        "example": 3,
+        "prediction": "|1|",
+        "exact": false
+      },
+      {
+        "example": 4,
+        "prediction": "|1|",
+        "exact": false
+      },
+      {
+        "example": 5,
+        "prediction": "|1|",
+        "exact": true
+      },
+      {
+        "example": 6,
+        "prediction": "|1|",
+        "exact": false
+      }
+    ],
+    "query_prediction": "|1|"
   },
   {
     "response_id": "d0baee11639fa7005fad406203ef4b3b_feca6190.json",
@@ -10347,7 +10834,27 @@
     "item": "af24b4cc.json",
     "description": "Create a 4x5 grid, create a 2x3 pattern made from referencing the 6 patterns from input. Use the upper left corner on first row and bottom right corner on second row patterns colored square to make output pattern.",
     "submitted_grid": "|00000|01340|02320|00000|",
-    "coded_program": null
+    "coded_program": {
+      "name": "block_corners"
+    },
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|00000|03690|03560|00000|",
+        "exact": false
+      },
+      {
+        "example": 1,
+        "prediction": "|00000|01540|02190|00000|",
+        "exact": false
+      },
+      {
+        "example": 2,
+        "prediction": "|00000|03870|03230|00000|",
+        "exact": false
+      }
+    ],
+    "query_prediction": "|00000|01340|02320|00000|"
   },
   {
     "response_id": "d53bf52561e5d0c5e04beec6768e5bad_60c09cac.json",
@@ -10639,8 +11146,28 @@
     "response_id": "ddc8bf68f9388a1da88862705605a7e3_c48954c1.json",
     "item": "c48954c1.json",
     "description": "Making the grid a 9 by 9 and starting in the center 3 by 3 square you would copy the test input the exact same way. Then from the center 3 by 3 to the left 3 by 3 you would flip the colors and so you put them in reverse order for each side of the first 3 by 3 square you filled in. So to fill the top part you would take and reverse the whole center row on the top part of the grid. It would be as if you lifted the center and just flipped over on top and the same for the bottom.",
-    "coded_program": null,
-    "submitted_grid": "|886688886|636636636|688886688|688886688|636636636|886688886|886688886|636636636|688886688|"
+    "coded_program": {
+      "name": "nine_tiles"
+    },
+    "submitted_grid": "|886688886|636636636|688886688|688886688|636636636|886688886|886688886|636636636|688886688|",
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|721127721|672276672|767767767|767767767|672276672|721127721|721127721|672276672|767767767|",
+        "exact": true
+      },
+      {
+        "example": 1,
+        "prediction": "|474474474|761167761|716617716|716617716|761167761|474474474|474474474|761167761|716617716|",
+        "exact": true
+      },
+      {
+        "example": 2,
+        "prediction": "|496694496|619916619|491194491|491194491|619916619|496694496|496694496|619916619|491194491|",
+        "exact": true
+      }
+    ],
+    "query_prediction": "|886688886|636636636|688886688|688886688|636636636|886688886|886688886|636636636|688886688|"
   },
   {
     "response_id": "ddf05f205fcfa02743d9b53b6a4a887b_f8ff0b80.json",
@@ -10821,8 +11348,28 @@
     "response_id": "e495ca4d74f9d62a8396c094a93c2032_8403a5d5.json",
     "item": "8403a5d5.json",
     "description": "the rule is to extend the cell vertically upward until it touches the edge of the grid forming a column. this is repeated on alternate cells towards the right until the edge.",
-    "coded_program": null,
-    "submitted_grid": "|0015101510|0010101010|0010101010|0010101010|0010101010|0010101010|0010101010|0010101010|0010101010|0010151010|"
+    "coded_program": {
+      "name": "unmarked_stripes"
+    },
+    "submitted_grid": "|0015101510|0010101010|0010101010|0010101010|0010101010|0010101010|0010101010|0010101010|0010101010|0010151010|",
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|0202020202|0202020202|0202020202|0202020202|0202020202|0202020202|0202020202|0202020202|0202020202|0202020202|",
+        "exact": false
+      },
+      {
+        "example": 1,
+        "prediction": "|0000030303|0000030303|0000030303|0000030303|0000030303|0000030303|0000030303|0000030303|0000030303|0000030303|",
+        "exact": false
+      },
+      {
+        "example": 2,
+        "prediction": "|0000404040|0000404040|0000404040|0000404040|0000404040|0000404040|0000404040|0000404040|0000404040|0000404040|",
+        "exact": false
+      }
+    ],
+    "query_prediction": "|0010101010|0010101010|0010101010|0010101010|0010101010|0010101010|0010101010|0010101010|0010101010|0010101010|"
   },
   {
     "response_id": "e495ca4d74f9d62a8396c094a93c2032_b6afb2da.json",
@@ -10924,7 +11471,47 @@
     "item": "27a28665.json",
     "description": "If the shape is a cross, mark one red square.",
     "submitted_grid": "|2|",
-    "coded_program": null
+    "coded_program": {
+      "name": "cross_color"
+    },
+    "training_checks": [
+      {
+        "example": 0,
+        "exact": null,
+        "domain_issue": "Only the cross is specified"
+      },
+      {
+        "example": 1,
+        "exact": null,
+        "domain_issue": "Only the cross is specified"
+      },
+      {
+        "example": 2,
+        "exact": null,
+        "domain_issue": "Only the cross is specified"
+      },
+      {
+        "example": 3,
+        "exact": null,
+        "domain_issue": "Only the cross is specified"
+      },
+      {
+        "example": 4,
+        "exact": null,
+        "domain_issue": "Only the cross is specified"
+      },
+      {
+        "example": 5,
+        "exact": null,
+        "domain_issue": "Only the cross is specified"
+      },
+      {
+        "example": 6,
+        "prediction": "|2|",
+        "exact": false
+      }
+    ],
+    "query_prediction": "|2|"
   },
   {
     "response_id": "e58568496d2090ed40f1c1614a51265c_b60334d2.json",
@@ -11008,8 +11595,53 @@
     "response_id": "e649dd24132828eae8699da5edad4787_253bf280.json",
     "item": "253bf280.json",
     "description": "From what I see I think the rule is to connect each blue square with a green line that can be connected",
-    "coded_program": null,
-    "submitted_grid": "|0000000000000|0083333333800|0000000000000|0000000000000|0000000000000|0000008333338|0000000000000|0800000000000|0300000000000|0300000080000|0800000000000|0000000000000|"
+    "coded_program": {
+      "name": "connect_eights"
+    },
+    "submitted_grid": "|0000000000000|0083333333800|0000000000000|0000000000000|0000000000000|0000008333338|0000000000000|0800000000000|0300000000000|0300000080000|0800000000000|0000000000000|",
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|0000000000000|0000000000000|0000000000000|0083333338000|0000000000000|0000000000000|0000000000000|",
+        "exact": true
+      },
+      {
+        "example": 1,
+        "prediction": "|00000000000|00008000000|00003000800|00003000300|00003000300|00003000300|00003000800|00008000000|00000000000|00000000000|",
+        "exact": true
+      },
+      {
+        "example": 2,
+        "prediction": "|00000000000|08333333380|00000000000|00000000000|00000000000|00000000000|00000000000|00000000000|00833338000|00000000000|00000000000|00000000000|",
+        "exact": true
+      },
+      {
+        "example": 3,
+        "prediction": "|000000|008000|003000|003000|003000|003000|003000|008000|000000|",
+        "exact": true
+      },
+      {
+        "example": 4,
+        "prediction": "|000|080|000|",
+        "exact": true
+      },
+      {
+        "example": 5,
+        "prediction": "|000000|080000|000000|000080|000000|",
+        "exact": true
+      },
+      {
+        "example": 6,
+        "prediction": "|000000|000800|000300|080300|000300|000300|000800|",
+        "exact": true
+      },
+      {
+        "example": 7,
+        "prediction": "|00000000000|00080000000|00030000000|00030000000|00030083338|08030000000|00030000000|00030000000|00030000000|00080000000|00000000000|00000000000|",
+        "exact": true
+      }
+    ],
+    "query_prediction": "|0000000000000|0083333333800|0000000000000|0000000000000|0000000000000|0000008333338|0000000000000|0800000000000|0300000000000|0300000080000|0800000000000|0000000000000|"
   },
   {
     "response_id": "e6d2382020caac16d5c4ed244c6eff77_575b1a71.json",
@@ -11153,7 +11785,37 @@
     "item": "12422b43.json",
     "description": "Copy the top part of the of input and repeat it under the the input minus the last line of the input until it reaches the bottom of the grid.",
     "submitted_grid": "|5044400|5008000|5006000|0022000|0044400|0008000|0006000|0044400|0008000|0006000|",
-    "coded_program": null
+    "coded_program": {
+      "name": "repeat_colored_rows"
+    },
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|50600|54440|00600|00600|04440|",
+        "exact": true
+      },
+      {
+        "example": 1,
+        "prediction": "|5088000|5007000|5004400|0033000|0011000|0088000|0007000|0004400|",
+        "exact": true
+      },
+      {
+        "example": 2,
+        "prediction": "|5004400|5088800|0002000|0003300|0044000|0004400|0088800|0002000|0003300|",
+        "exact": false
+      },
+      {
+        "example": 3,
+        "prediction": "|500330|500320|500230|500880|000880|000330|000320|000230|000880|000330|000320|000230|000880|",
+        "exact": true
+      },
+      {
+        "example": 4,
+        "prediction": "|506800|008300|006800|006800|006800|006800|006800|",
+        "exact": true
+      }
+    ],
+    "query_prediction": "|5044400|5008000|5006000|0022000|0044400|0008000|0006000|0044400|0008000|0006000|"
   },
   {
     "response_id": "e7cef78320f7f1427e67bd4fe91990bf_2204b7a8.json",
@@ -12068,24 +12730,23 @@
     "item": "2204b7a8.json",
     "description": "I made the boxes in the middle the same color as the closest line",
     "coded_program": {
-      "name": "nearest_side_colour"
+      "name": "nearest_bar"
     },
     "training_checks": [
       {
         "example": 0,
-        "exact": true,
         "prediction": "|1000000002|1000002002|1000000002|1000000002|1000100002|1000000002|1010000002|1000000002|1000000002|1000000002|",
-        "observed": "|1000000002|1000002002|1000000002|1000000002|1000100002|1000000002|1010000002|1000000002|1000000002|1000000002|"
+        "exact": true
       },
       {
         "example": 1,
-        "exact": null,
-        "domain_issue": "The two side bars have no unique colours"
+        "prediction": "|4444444444|0000000000|0400000400|0004000000|0000000000|0000000000|0000700000|0000000070|0000000000|7777777777|",
+        "exact": true
       },
       {
         "example": 2,
-        "exact": null,
-        "domain_issue": "The two side bars have no unique colours"
+        "prediction": "|8888888888|0000000000|0000800000|0800000800|0000000000|0000000000|0900009000|0009000000|0000000000|9999999999|",
+        "exact": true
       }
     ],
     "query_prediction": "|5500000004|5000040044|5000000004|5005000004|5000004004|5005000004|5000000004|5000500004|5050004004|5000000004|",
@@ -12288,8 +12949,28 @@
     "response_id": "f659e49b6e0a3f73ca70a8dcda4a94cc_7f4411dc.json",
     "item": "7f4411dc.json",
     "description": "Remove all individual blue boxes. ",
-    "coded_program": null,
-    "submitted_grid": "|0000000000|0000000000|0888000000|0888000000|0000000000|0000888880|0000888880|0000888880|0000000000|0000000000|"
+    "coded_program": {
+      "name": "retain_components"
+    },
+    "submitted_grid": "|0000000000|0000000000|0888000000|0888000000|0000000000|0000888880|0000888880|0000888880|0000000000|0000000000|",
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|0000000077777|0000000077777|0000700077777|0077770000000|0077770000000|0077770000000|0000000000000|0000000000000|0000000077700|0000000077700|0000000000000|0000000000000|0000000000000|",
+        "exact": false
+      },
+      {
+        "example": 1,
+        "prediction": "|00000000000000000|00000000000060000|00000000000666000|00000000000666000|00006000000000000|00066660000000000|00066660000000000|00066660000000000|00000000000000000|00000000000006000|00000000066666000|00000000066666000|00660000066666000|00660000000000000|00660000000000000|00000000000000000|00000000000000000|",
+        "exact": false
+      },
+      {
+        "example": 2,
+        "prediction": "|0000000|0000000|0555500|0555500|0555550|0000000|0000000|",
+        "exact": false
+      }
+    ],
+    "query_prediction": "|0000000000|0800000000|0888000000|0888000000|0000000000|0000888888|0000888880|0000888880|0000000000|0000000000|"
   },
   {
     "response_id": "f659e49b6e0a3f73ca70a8dcda4a94cc_d4a91cb9.json",

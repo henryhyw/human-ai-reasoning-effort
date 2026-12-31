@@ -1,0 +1,344 @@
+record,item,unresolved,reason
+01b14747ad84d6e0dfa8995f26d9c3c8_3979b1a8.json,3979b1a8.json,test output,The description does not specify the order and placement of the border colors for the expanded grid.
+01bcb5b2ec9a2b59f947986cfa573369_bbc9ae5d.json,bbc9ae5d.json,test output,The stopping row is unspecified.
+02ed2ff9368185366c19610d39a48a43_f8ff0b80.json,f8ff0b80.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+0489e0eb67afbec67923afd52d99197f_5783df64.json,5783df64.json,test output,The description leaves the reading order or grouping into rows open. Scanning rows and scanning columns yield different results.
+0551addd41d9876eb18bc6cb5c1e698b_855e0971.json,855e0971.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+0700a2b6bcfd0209f0d9e83f528c259f_d4a91cb9.json,d4a91cb9.json,test output,The two possible bends between endpoints give different paths. The written instructions do not select one.
+0733968c0c99f8ac7d72f6e25c721164_c48954c1.json,c48954c1.json,test output,The tile arrangement or orientation of each copy is not specified.
+078347e8fab7715faf4ee2a225afa306_6df30ad6.json,6df30ad6.json,example fit,In E2 colors 2 and 9 are equally close to the gray region under grid distance. The example uses one of them. No tie breaker is given.
+08ac042547937929f95d827a01c90ec2_6150a2bd.json,6150a2bd.json,test output,"The axis or order of reversal is unresolved. A row reversal, a column reversal and a half turn need not agree."
+0d3a03916b714409c63944e56a6d7125_b60334d2.json,b60334d2.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+0d4a0f8ff95703ca2eb155521d9f612c_7f4411dc.json,7f4411dc.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+0dbc35165d4ba455879dbce3843493ed_2204b7a8.json,2204b7a8.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+0e42f7edd4f8206b4f09a049bae44bc6_9a4bb226.json,9a4bb226.json,test output,The instructions do not select one block among four.
+0e8d32a89e4037308f0176e4d00934a7_484b58aa.json,484b58aa.json,test output,"A repeating pattern is mentioned without identifying the period, alignment or a unique replacement for each damaged row."
+0e932124d962d0590af325bfced7b553_f25fbde4.json,f25fbde4.json,test output,The extent of the crop and scaling operation are not both determined. Doubling the full grid and doubling only the colored area differ.
+0ee1bfab25305de4803f1080215642b4_7f4411dc.json,7f4411dc.json,test output,The description gives no criterion for which attached cells to remove or which rectangles to retain.
+0fb275b2f8094b9341ebe667acac3487_6df30ad6.json,6df30ad6.json,example fit,In E2 colors 2 and 9 are equally close to the gray region under grid distance. The example uses one of them. No tie breaker is given.
+103ab9e5f0a930da26fdbcb63e37090e_94f9d214.json,94f9d214.json,test output,A color or count alone leaves several placements of the red cells possible.
+104e63de43442ce89c5839f8712b6583_94f9d214.json,94f9d214.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+10fc3c0c0cd75bffc590fa4ba0e1133d_5b6cbef5.json,5b6cbef5.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+11940e50c397b98ae4a0e182019e8c05_aa18de87.json,aa18de87.json,test output,The instructions leave the extent or orientation of fill in the partial triangles undetermined.
+11b4ca1730847a2dd2dc8294a5286d22_7f4411dc.json,7f4411dc.json,test output,The description gives no criterion for which attached cells to remove or which rectangles to retain.
+133920c4c4f59b0ccb1e2b2b9037fb4d_feca6190.json,feca6190.json,test output,"The diagonal placement, starting direction or grid size is unresolved. The examples use different output sizes."
+135a83dad9805dd95494b46d28d91996_27a28665.json,27a28665.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+13d21927ff62cf618ab8b83499e34777_60c09cac.json,60c09cac.json,test output,A size or count is given without the placement of colored cells on the enlarged grid.
+14ba41ef073804d6a0a3d0832c709090_f25fbde4.json,f25fbde4.json,test output,The extent of the crop and scaling operation are not both determined. Doubling the full grid and doubling only the colored area differ.
+14dcf17e78311742f464cc4f9fe25070_d4469b4b.json,d4469b4b.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+16780d6eac2d3a612f930fa627cd41eb_feca6190.json,feca6190.json,test output,"The diagonal placement, starting direction or grid size is unresolved. The examples use different output sizes."
+17d6ce7949b7bef3d02e19b0d67d5827_59341089.json,59341089.json,test output,"The first tile orientation, axis of reversal or order of the four copies remains open."
+17d6ce7949b7bef3d02e19b0d67d5827_833dafe3.json,833dafe3.json,test output,The orientation of each of the four copies remains open.
+181d68f2a1cbd08fd6fff66cd9b4422f_272f95fa.json,272f95fa.json,test output,No complete mapping between grid regions and colors is specified.
+18a3eb62c5cd13ff308ac299b1f5f0ad_6150a2bd.json,6150a2bd.json,test output,"The axis or order of reversal is unresolved. A row reversal, a column reversal and a half turn need not agree."
+18f35521908dc1b26cc91dec55f516b8_9a4bb226.json,9a4bb226.json,test output,The instructions do not select one block among four.
+195f0749824286cb4b24f431004a3b87_a5313dff.json,a5313dff.json,test output,The boundaries of the area to color are unspecified.
+1aea444c711b4079c9271a300623c57d_f25fbde4.json,f25fbde4.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+1b4e4dceb7c4085c36335490034040a2_feca6190.json,feca6190.json,test output,"The diagonal placement, starting direction or grid size is unresolved. The examples use different output sizes."
+1be3c6f8e098ad51fbd24b910afad183_5783df64.json,5783df64.json,test output,The description leaves the reading order or grouping into rows open. Scanning rows and scanning columns yield different results.
+1c3b14b74af8df037eda2ba23cf3dfb6_59341089.json,59341089.json,test output,"The first tile orientation, axis of reversal or order of the four copies remains open."
+1c3b14b74af8df037eda2ba23cf3dfb6_833dafe3.json,833dafe3.json,test output,The orientation of each of the four copies remains open.
+1da948a1a74f0d61dc62239a0f4efbda_9356391f.json,9356391f.json,test output,"The sequence, extent or color assignment of the rings is unspecified."
+1e7a1218dc842f00fac3c13eb8e14522_3979b1a8.json,3979b1a8.json,test output,The description does not specify the order and placement of the border colors for the expanded grid.
+1f88f07c19a3d6af55bbdf9509bceb19_253bf280.json,253bf280.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+2025eb689cc6a1f4db636ca6f6710fc3_d4469b4b.json,d4469b4b.json,test output,The conditions selecting each output shape are unspecified.
+209478b8b87f1b6cbc3b540248cd8f24_a1570a43.json,a1570a43.json,test output,The dimensions or displacement of the red shape within the markers are unspecified.
+2204a682efe5fa9182c972e992355d99_1e0a9b12.json,1e0a9b12.json,test output,The row or column placements of the individual colors are unspecified.
+23609d6e8ff2ec858b2e02d424674908_e48d4e1a.json,e48d4e1a.json,test output,"The description does not identify which cells move, which markers remain, or how offsets apply on other inputs."
+258375c2da59f734e73aff5504397ed5_91714a58.json,91714a58.json,test output,The text gives no criterion for selecting and completing the box among surrounding cells.
+25c6a0d1b4c98c74455464daf607273d_31aa019c.json,31aa019c.json,test output,The rule gives no criterion for choosing the cell to surround.
+29acd7eda7c391182fedd59b1394ffd5_af22c60d.json,af22c60d.json,test output,"The reflection axes, center or replacement of corrupted cells cannot be uniquely recovered."
+29e1dedb43ad72cdf251c740bf2779ad_6df30ad6.json,6df30ad6.json,example fit,In E2 colors 2 and 9 are equally close to the gray region under grid distance. The example uses one of them. No tie breaker is given.
+2a1e5044e12921b39732edc9df88d871_ff28f65a.json,ff28f65a.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+2b51f7c49cad5753db361b45f3060e2b_8d5021e8.json,8d5021e8.json,test output,The original tile orientation or the order of reflections in the six positions is not determined.
+2bcb8cb9bd6673f397cbe0857b4b625d_3979b1a8.json,3979b1a8.json,test output,The stated 9 by 9 size conflicts with extending a 5 by 5 pattern by five cells. The instructions do not give a consistent boundary.
+2c9115bb589184a6174bd6fd07d62ee4_aa18de87.json,aa18de87.json,test output,The instructions leave the extent or orientation of fill in the partial triangles undetermined.
+2d4e2e1c38a24e0efedc2104ac079efc_31aa019c.json,31aa019c.json,test output,"Examples 1 and 3 contain several colors occurring twice. The correct border is among the possibilities, so a conflict cannot be established."
+2d6e35476d3488e6fd93145f9ebdebd7_32e9702f.json,32e9702f.json,test output,A reference to the third example gives no operation for the other examples.
+2db2cfcd5f69d9d81a456bc5dfbe445c_834ec97d.json,834ec97d.json,test output,The stopping condition and placement of the colored lines are not defined.
+2db2cfcd5f69d9d81a456bc5dfbe445c_8403a5d5.json,8403a5d5.json,test output,The description does not identify which gaps receive gray cells.
+2e819873fe470fdad3db2cba01ff0890_3979b1a8.json,3979b1a8.json,test output,The description does not specify the order and placement of the border colors for the expanded grid.
+2e8f1363396592b38b2f8f0db0f987ed_ff28f65a.json,ff28f65a.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+2f3c34f6804cc1410db866e589d5c3dc_1e0a9b12.json,1e0a9b12.json,test output,Empty description.
+2fbe1b3944536ac722299656cb7e654a_7468f01a.json,7468f01a.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+31fe7c2303adca3e32d8f6bbb86de530_6f473927.json,6f473927.json,test output,"The axis, extent of the reflection or color mapping in the added half is unspecified."
+3309d6c919af949ae4527ea208e55254_9a4bb226.json,9a4bb226.json,test output,"No test block has four colors. The color counts are 2, 2, 2 and 3."
+340b89b2ffcd1548eff2e0ba2721d98a_d4469b4b.json,d4469b4b.json,test output,The conditions selecting each output shape are unspecified.
+349ab9da96c6acbbca18843282d966ef_a1570a43.json,a1570a43.json,test output,The dimensions or displacement of the red shape within the markers are unspecified.
+34ddf2efe9d7e43853d6c177b966a9c1_6df30ad6.json,6df30ad6.json,test output,Several fill colors are allowed on the test input.
+3529e4486baff2b5ba6c863dc22da821_c48954c1.json,c48954c1.json,test output,The tile arrangement or orientation of each copy is not specified.
+37289334396727fffe878187ca738a35_6150a2bd.json,6150a2bd.json,test output,"The axis or order of reversal is unresolved. A row reversal, a column reversal and a half turn need not agree."
+37c3ddceb7e3ee4c9162d7361bdd5657_12422b43.json,12422b43.json,test output,"The description leaves later rows unspecified, including the position of the added cells."
+3df891de1b55faa83ad83e3f21d02cc0_17cae0c1.json,17cae0c1.json,test output,No complete assignment of colors to the three input shapes is given.
+3ffa84ee2470b02c06148ebf4edbe973_6150a2bd.json,6150a2bd.json,test output,"The axis or order of reversal is unresolved. A row reversal, a column reversal and a half turn need not agree."
+40e2ab1c24e793d0bbc462340a13a15c_e69241bd.json,e69241bd.json,test output,The text does not specify which connected regions take which colors.
+4144cb85fc3de43d5d777875c3b043e9_9c56f360.json,9c56f360.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+4305072a39e3e4f0a77e1c4738c2c2d1_c48954c1.json,c48954c1.json,test output,The tile arrangement or orientation of each copy is not specified.
+4418a3fda0d4df149fe8603246f16ea1_5207a7b5.json,5207a7b5.json,test output,An example is selected without a rule for choosing it or adapting it to other grids.
+4418a3fda0d4df149fe8603246f16ea1_c074846d.json,c074846d.json,test output,The choice of example is unspecified.
+457f203baccab7d8d23f4dbda02c76d7_6df30ad6.json,6df30ad6.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+46b6fdc5a6de3d2dbf4e73e721417079_3979b1a8.json,3979b1a8.json,test output,The description does not specify the order and placement of the border colors for the expanded grid.
+46d036350f4dbbeaef5e66f996fc47f9_d4469b4b.json,d4469b4b.json,test output,A 5 by 5 input permits several 3 by 3 crops. The starting column is unspecified.
+471c7e94c06dc7d4401d04b460725438_be94b721.json,be94b721.json,test output,The description does not select one shape among the available shapes.
+47d4ec31a159ccf81b6a0926eb8c7fb9_be94b721.json,be94b721.json,test output,The description does not select one shape among the available shapes.
+4816527b845e9afac2d5c8202a8ab6e7_7f4411dc.json,7f4411dc.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+48bdadcd8f364464b34aa3dddb9f1cb6_8d5021e8.json,8d5021e8.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+4ae96dd707d46e512b414e0018ecf502_d4469b4b.json,d4469b4b.json,example fit,The rule covers blue inputs and leaves the other colors open. The covered examples agree.
+4b05540b3e746892de5fe7c361005aef_9356391f.json,9356391f.json,example fit,The instructions cover the rings only. The example E2 also changes the palette key. The description does not determine that part of the output.
+4c121794a4acd0b58c6f9101923a9543_7468f01a.json,7468f01a.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+4c121794a4acd0b58c6f9101923a9543_f8ff0b80.json,f8ff0b80.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+4c8208b272216a3be78d7708e8211f0a_9356391f.json,9356391f.json,example fit,The instructions cover the rings only. The example E2 also changes the palette key. The description does not determine that part of the output.
+4d31c1c155d542349c96c4499d715527_1e0a9b12.json,1e0a9b12.json,test output,The row or column placements of the individual colors are unspecified.
+4e2bc9008fdb3cb29c32b7095c25e1d8_5783df64.json,5783df64.json,test output,The description leaves the reading order or grouping into rows open. Scanning rows and scanning columns yield different results.
+4e3ca0764ffcc18f51502e8e6f5e8085_12422b43.json,12422b43.json,test output,"The description leaves later rows unspecified, including the position of the added cells."
+4e93ef90da38cddf3dd1f5951919d5e7_d4469b4b.json,d4469b4b.json,example fit,The rule covers blue inputs and leaves the other colors open. The covered examples agree.
+4ef74946414c39f9c74aab154e37a8cb_5783df64.json,5783df64.json,test output,The description leaves the reading order or grouping into rows open. Scanning rows and scanning columns yield different results.
+5076ff543b4464a5e74e88885f25235d_137f0df0.json,137f0df0.json,test output,No distance defines which gray cells are nearby.
+50df38556cc80e3719a645262aaca9d1_834ec97d.json,834ec97d.json,test output,The number and positions of the yellow columns are unspecified.
+50fc600408475ca38b1724cb68e1be9e_9a4bb226.json,9a4bb226.json,test output,The instructions do not select one block among four.
+53c90e146ab9fe7554834b5030b269cc_7f4411dc.json,7f4411dc.json,test output,The description gives no criterion for which attached cells to remove or which rectangles to retain.
+54a5a0983b192565ea28ba0c79cb717d_1cf80156.json,1cf80156.json,test output,The lines to extend and the locations of the enclosure are unspecified.
+54c0be96e41b21eea0aea9a823816606_7f4411dc.json,7f4411dc.json,test output,The description gives no criterion for which attached cells to remove or which rectangles to retain.
+5534fae33ff80a4af7528a52f9a29b7d_7f4411dc.json,7f4411dc.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+570cba532735f71795a0aadd37e0dd7e_59341089.json,59341089.json,test output,"The first tile orientation, axis of reversal or order of the four copies remains open."
+573cc73465f8c69fbe8d857adcea12eb_7f4411dc.json,7f4411dc.json,test output,Neither the central shape nor its size is determined.
+573f63acc4ff9b93560cba4a6c7200fe_af22c60d.json,af22c60d.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+577285b8882576d182f6925870b2d3a9_6df30ad6.json,6df30ad6.json,test output,The relative positions of the five yellow cells are unspecified.
+5788c1381c38a7d46fdf053083acb7ab_bbc9ae5d.json,bbc9ae5d.json,test output,Copying a particular example for this test does not specify an operation on the worked examples.
+586c7221695ddfe9983486294ca80a9d_12422b43.json,12422b43.json,test output,The repeat unit is unclear. Repeating all occupied rows and repeating just the gray-marked rows give different continuations.
+594941fdc14d160da088f571359130b4_9356391f.json,9356391f.json,test output,"The sequence, extent or color assignment of the rings is unspecified."
+597524dcb17b6005c9251ff0fae02005_a1570a43.json,a1570a43.json,test output,The dimensions or displacement of the red shape within the markers are unspecified.
+59785c8a3b558c1c1d6bc1448c1e4141_27a28665.json,27a28665.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+5ce2b56ad88ba85e1d3ec99b46ebf978_feca6190.json,feca6190.json,test output,"The diagonal placement, starting direction or grid size is unresolved. The examples use different output sizes."
+5ceaf89932280233189336e8c517ef9b_1e0a9b12.json,1e0a9b12.json,test output,The row or column placements of the individual colors are unspecified.
+5dcd547d78e72c3ba247f5ad9e39768e_239be575.json,239be575.json,test output,It is unclear whether to preserve existing nonred cells or how to handle a red cell on an extended line.
+60046161699987d207f40e92575d8738_9a4bb226.json,9a4bb226.json,test output,Three test blocks have exactly two colors.
+60608143c4228cc1118698942487a0e5_94f9d214.json,94f9d214.json,test output,A color or count alone leaves several placements of the red cells possible.
+60848bcbc8608e23059854643a85fc03_7f4411dc.json,7f4411dc.json,test output,The description gives no criterion for which attached cells to remove or which rectangles to retain.
+60fa4555ae5099df9f8f383217718cb4_feca6190.json,feca6190.json,test output,"The diagonal placement, starting direction or grid size is unresolved. The examples use different output sizes."
+615ad696ee94f1e9940313593aca7a87_8d5021e8.json,8d5021e8.json,test output,The text gives no placement and orientation for each copy.
+624a06e0acc3d80c6b0f6936a6e38de6_9356391f.json,9356391f.json,test output,"The sequence, extent or color assignment of the rings is unspecified."
+62a8e2cd997625ce65a1b66be0412469_6150a2bd.json,6150a2bd.json,test output,"The axis or order of reversal is unresolved. A row reversal, a column reversal and a half turn need not agree."
+62a8e2cd997625ce65a1b66be0412469_a5313dff.json,a5313dff.json,test output,The boundaries of the area to color are unspecified.
+62ef141694b004752bc4d6352148b6aa_ff28f65a.json,ff28f65a.json,test output,A count or reference to an example does not specify where to place the blue cells in the 3 by 3 output.
+62fc9542f87938f5dbdba24fc1fc5382_d4469b4b.json,d4469b4b.json,example fit,The rule covers blue inputs and leaves the other colors open. The covered examples agree.
+63abf018481b5ee48f4b2f85b36e7abc_239be575.json,239be575.json,test output,The output size is explicitly unresolved. The most frequent color also depends on whether the background counts.
+64d8f9a8fc1d270821b3803911f91ff0_d4469b4b.json,d4469b4b.json,example fit,The rule covers blue inputs and leaves the other colors open. The covered examples agree.
+64dc330327b5ee130bf34b5e32c36d3f_7f4411dc.json,7f4411dc.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+66353f2128854f264819ef91e415aaf0_f8ff0b80.json,f8ff0b80.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+66353f2128854f264819ef91e415aaf0_feca6190.json,feca6190.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+66353f2128854f264819ef91e415aaf0_ff28f65a.json,ff28f65a.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+66658de5420f4c567231bb8e08b4306c_59341089.json,59341089.json,test output,"The first tile orientation, axis of reversal or order of the four copies remains open."
+67834a44ac4f9f713c91bad75363ee94_32e9702f.json,32e9702f.json,test output,Which end loses a cell and how the changes apply to the rest of the rows are unspecified.
+686ba5379a39f2329426d7083a36d408_b6afb2da.json,b6afb2da.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+686ba5379a39f2329426d7083a36d408_bbc9ae5d.json,bbc9ae5d.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+6baf6282bb55c43a816a2069ba0770dc_8403a5d5.json,8403a5d5.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+6baf6282bb55c43a816a2069ba0770dc_feca6190.json,feca6190.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+6ca4530176ef42dc4a22cdd9bcd01e15_af22c60d.json,af22c60d.json,test output,"The reflection axes, center or replacement of corrupted cells cannot be uniquely recovered."
+6cae4c0f0038c858272067585d5d6587_c48954c1.json,c48954c1.json,test output,The tile arrangement or orientation of each copy is not specified.
+6d53565351a5368df010a41ee5d5eb77_239be575.json,239be575.json,test output,The description leaves the choice of output color open.
+6eac2bf647c9865ab25005cdd9515a6e_12422b43.json,12422b43.json,test output,The text says to restart the pattern below the last occupied row. It does not specify whether to copy it once or keep repeating to the bottom.
+6ef8cd8764904afcb0511495a6881b96_5207a7b5.json,5207a7b5.json,test output,An example is selected without a rule for choosing it or adapting it to other grids.
+6ef8cd8764904afcb0511495a6881b96_c074846d.json,c074846d.json,test output,Copying a particular example for this test does not specify an operation on the worked examples.
+6f2db6a4992e912f35e55565c36c0341_d4a91cb9.json,d4a91cb9.json,test output,The two possible bends between endpoints give different paths. The written instructions do not select one.
+6fce9b76a5823de65b3a7169fc2a2cb4_aa18de87.json,aa18de87.json,test output,The text describes the input zigzag without specifying the remaining output cells.
+70e016115f581c718362cbf03864f9ff_5b6cbef5.json,5b6cbef5.json,test output,The number or positions of copies in the larger grid are unspecified.
+72dc4a1a0bc0a47ce6b8878714feee84_575b1a71.json,575b1a71.json,test output,No unique mapping of the blank cells to colors is given for different row and column positions.
+72ed6d44d2197b87c3a3379b979c2234_575b1a71.json,575b1a71.json,test output,No unique mapping of the blank cells to colors is given for different row and column positions.
+73c1de82f716bda27c501529aa8b30d8_6df30ad6.json,6df30ad6.json,example fit,In E2 colors 2 and 9 are equally close to the gray region under grid distance. The example uses one of them. No tie breaker is given.
+74ae9ca75eb743b0ab4e4f7f654a47fb_f8ff0b80.json,f8ff0b80.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+757d45ce7a3a0853d3d8bf32f8e5576d_27a28665.json,27a28665.json,test output,The mapping between input pattern and output color is unspecified.
+78399f01ef9a11daabacb2d79f62068b_27a28665.json,27a28665.json,test output,The mapping between input pattern and output color is unspecified.
+79c4bc130701b592b83f489ddb155ca2_ff28f65a.json,ff28f65a.json,test output,A count or reference to an example does not specify where to place the blue cells in the 3 by 3 output.
+7b9a7c9e6c888314551746362304fc90_d4469b4b.json,d4469b4b.json,test output,The conditions selecting each output shape are unspecified.
+7ba3bf2d488a92fcb62b9b2293000755_17cae0c1.json,17cae0c1.json,test output,No complete assignment of colors to the three input shapes is given.
+7be1eef5e5815c6e5c4938fcf17c5d27_17cae0c1.json,17cae0c1.json,test output,No complete assignment of colors to the three input shapes is given.
+7bf2de15d2719f7807d751b52df3dbbf_6150a2bd.json,6150a2bd.json,test output,"The axis or order of reversal is unresolved. A row reversal, a column reversal and a half turn need not agree."
+7c5a2b7aa2e0d2f7d2b8d75764a8077f_feca6190.json,feca6190.json,test output,"The diagonal placement, starting direction or grid size is unresolved. The examples use different output sizes."
+7e3feb578c44cbd17312fb7a6443ce3b_1cf80156.json,1cf80156.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+7e3feb578c44cbd17312fb7a6443ce3b_272f95fa.json,272f95fa.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+7e7c10abefd85cb45e7cce81dd133ee1_feca6190.json,feca6190.json,test output,"The diagonal placement, starting direction or grid size is unresolved. The examples use different output sizes."
+7ec2c1419ecf953fdc422625481b03ac_d4469b4b.json,d4469b4b.json,test output,The conditions selecting each output shape are unspecified.
+7ed201b49e6945af478bad95e991d069_575b1a71.json,575b1a71.json,test output,No unique mapping of the blank cells to colors is given for different row and column positions.
+80856f30b5f9d3dff163a32cbf42d8d7_6f473927.json,6f473927.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+808d828037e92415806c19d6a0261778_e48d4e1a.json,e48d4e1a.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+815986302ee59b40b7d4b7a486a5ceaf_f8ff0b80.json,f8ff0b80.json,test output,The color order or grid dimensions are unspecified.
+815986302ee59b40b7d4b7a486a5ceaf_feca6190.json,feca6190.json,test output,"The diagonal placement, starting direction or grid size is unresolved. The examples use different output sizes."
+827fcb126401a726d5ba020f0a96295c_5783df64.json,5783df64.json,test output,The description leaves the reading order or grouping into rows open. Scanning rows and scanning columns yield different results.
+8324e0c2189d201845307de1599c5742_e48d4e1a.json,e48d4e1a.json,test output,"The description does not identify which cells move, which markers remain, or how offsets apply on other inputs."
+8324e0c2189d201845307de1599c5742_f8ff0b80.json,f8ff0b80.json,test output,The color order or grid dimensions are unspecified.
+83fa2a897e84d2828c500bb340f92f8d_91714a58.json,91714a58.json,test output,The text gives no criterion for selecting and completing the box among surrounding cells.
+84793df4ed25eae48a0068395c07b543_5207a7b5.json,5207a7b5.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+852ba6cb7326a7a477c3345d821d7078_54d9e175.json,54d9e175.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+8535b691c896c6d2b410e7ab8529853a_1e0a9b12.json,1e0a9b12.json,test output,The row or column placements of the individual colors are unspecified.
+86b3b5fd9aa509d831edc0c2e9ac8c7d_1e0a9b12.json,1e0a9b12.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+87fb3acd31e05ea0263e582bb742c149_60c09cac.json,60c09cac.json,test output,A size or count is given without the placement of colored cells on the enlarged grid.
+87ff9e5c3d3c26fb6b0335b3c6310c76_5783df64.json,5783df64.json,test output,The description leaves the reading order or grouping into rows open. Scanning rows and scanning columns yield different results.
+880d557bf3a70cf47acfbeef796c373d_59341089.json,59341089.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+880d557bf3a70cf47acfbeef796c373d_833dafe3.json,833dafe3.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+8825a829d0317be399b73e9d0983603d_9356391f.json,9356391f.json,example fit,The instructions cover the rings only. The example E2 also changes the palette key. The description does not determine that part of the output.
+8bcc781adcd924fcf7b95bb876b51073_60c09cac.json,60c09cac.json,test output,A size or count is given without the placement of colored cells on the enlarged grid.
+8f3ac9aa04925ef789a54825a2089b4c_d4469b4b.json,d4469b4b.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+9112dc6640db626173c0a40a5d09dbc1_d4a91cb9.json,d4a91cb9.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+9294332a245a65538ca030bae97f1a8e_b6afb2da.json,b6afb2da.json,test output,"The text does not identify what to copy, or which parts of the example color pattern apply."
+9294332a245a65538ca030bae97f1a8e_bbc9ae5d.json,bbc9ae5d.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+9332c8f720dec21509f585c4d1a9335d_575b1a71.json,575b1a71.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+93bdf721d50723aa070d5ea5f909488b_f25fbde4.json,f25fbde4.json,test output,The extent of the crop and scaling operation are not both determined. Doubling the full grid and doubling only the colored area differ.
+94429685609eff92151b8874bd15e9f4_af22c60d.json,af22c60d.json,test output,"The reflection axes, center or replacement of corrupted cells cannot be uniquely recovered."
+957bd644dcde15382d5583824ed3f587_1e0a9b12.json,1e0a9b12.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+95e6452d222f93ad147bf847f6d05269_f25fbde4.json,f25fbde4.json,test output,The extent of the crop and scaling operation are not both determined. Doubling the full grid and doubling only the colored area differ.
+95ff15b5fe14938f30074abf710314b5_d4469b4b.json,d4469b4b.json,test output,A 5 by 5 input permits several 3 by 3 crops. The starting column is unspecified.
+960d3d0c2bbb3560275b683d96fb74c6_484b58aa.json,484b58aa.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+96272dec10d650fcc9002e47bc766a63_239be575.json,239be575.json,test output,The description leaves the choice of output color open.
+97da5a6d4139e31e47e05fbc5f7f799c_1e0a9b12.json,1e0a9b12.json,test output,Empty description.
+98bdef075e56fa9a5dba1d9128bb1b14_32e9702f.json,32e9702f.json,test output,Which end loses a cell and how the changes apply to the rest of the rows are unspecified.
+98f0acfe67a39c503a559a1bf4c7e31b_7468f01a.json,7468f01a.json,test output,The enlargement factor and treatment of the border are unspecified.
+9950a67df971bd358d0f96566b26770c_59341089.json,59341089.json,test output,"The first tile orientation, axis of reversal or order of the four copies remains open."
+99820d664927a31792470aa731ee2fa5_484b58aa.json,484b58aa.json,test output,"A repeating pattern is mentioned without identifying the period, alignment or a unique replacement for each damaged row."
+9bbba0489030f0b9fbd8e8d4cc87ea79_a1570a43.json,a1570a43.json,test output,The dimensions or displacement of the red shape within the markers are unspecified.
+9bdc44f39ffaca394834f2ca247e4679_27a28665.json,27a28665.json,test output,"The cross is the only pattern covered. The stated color does not establish a conflict on the cross example, and no other shape is covered."
+9bdc44f39ffaca394834f2ca247e4679_8d5021e8.json,8d5021e8.json,test output,The original tile orientation or the order of reflections in the six positions is not determined.
+9c42c9d1a98ae2b661286f6ce1e9dcf1_5b6cbef5.json,5b6cbef5.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+9c5561e0b4a04965e9827c50d369bfb8_31aa019c.json,31aa019c.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+9f2dbfd6be72b94dc28919f11acc3f26_12422b43.json,12422b43.json,test output,Counting cells does not specify where to put them.
+9facabfec5d6f5ee0581a2348b1b7797_c48954c1.json,c48954c1.json,test output,The tile arrangement or orientation of each copy is not specified.
+a172e2c89719428e69ebc972d3e98e62_1cf80156.json,1cf80156.json,test output,The left and right limits do not determine the top and bottom of the crop or the repetition.
+a172e2c89719428e69ebc972d3e98e62_27a28665.json,27a28665.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+a3afd8ca6beaf652ad94f940417a7b6f_575b1a71.json,575b1a71.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+a3d80780a7921b5ef3143ba10c348c77_5b6cbef5.json,5b6cbef5.json,test output,The number or positions of copies in the larger grid are unspecified.
+a404e9216c9c854585bb2547aadea12b_1e0a9b12.json,1e0a9b12.json,test output,The row or column placements of the individual colors are unspecified.
+a4085434c62979fad818d95c4e4bf236_6f473927.json,6f473927.json,test output,"The axis, extent of the reflection or color mapping in the added half is unspecified."
+a5da33046a48287fc16d26e79a732406_feca6190.json,feca6190.json,test output,"The diagonal placement, starting direction or grid size is unresolved. The examples use different output sizes."
+a5da33046a48287fc16d26e79a732406_ff28f65a.json,ff28f65a.json,test output,A count or reference to an example does not specify where to place the blue cells in the 3 by 3 output.
+a64b3a9f1c502e8cf228ef02287e9209_feca6190.json,feca6190.json,test output,"The diagonal placement, starting direction or grid size is unresolved. The examples use different output sizes."
+a64b3a9f1c502e8cf228ef02287e9209_ff28f65a.json,ff28f65a.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+a6dfe1aa95cab81d240b9cf3196ea860_6df30ad6.json,6df30ad6.json,example fit,In E2 colors 2 and 9 are equally close to the gray region under grid distance. The example uses one of them. No tie breaker is given.
+a9fd2523f8aab42fab3d623ac7895165_bbc9ae5d.json,bbc9ae5d.json,test output,The stopping row is unspecified.
+aa861c3ee8d0206590d74d4f83d20ce7_99fa7670.json,99fa7670.json,test output,The lengths and turns of the extensions are unspecified.
+ab5520cf0d69c5eeecebc9f8486aca42_f25fbde4.json,f25fbde4.json,test output,The extent of the crop and scaling operation are not both determined. Doubling the full grid and doubling only the colored area differ.
+ab95782d4e9410ef7f416a3137924b90_b60334d2.json,b60334d2.json,test output,The local shape and colors to place around each point are unspecified.
+ad09dbf6b0f499c472824da595583e41_af22c60d.json,af22c60d.json,test output,"The reflection axes, center or replacement of corrupted cells cannot be uniquely recovered."
+ad19c6b7b9c74e4aa50f3994ef295fe0_feca6190.json,feca6190.json,test output,"The diagonal placement, starting direction or grid size is unresolved. The examples use different output sizes."
+add6499ca3a0f903351f958350146f0a_e69241bd.json,e69241bd.json,test output,The text does not specify which connected regions take which colors.
+af0bc990572ad7f671cd7519d7f2ff93_aa18de87.json,aa18de87.json,test output,The instructions leave the extent or orientation of fill in the partial triangles undetermined.
+b0e4d1370c84bacbc06b9cac05915124_9c56f360.json,9c56f360.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+b0f00a4158dcae3b1ce52bd4a2f1053e_5207a7b5.json,5207a7b5.json,test output,"The number, size or position of successive rectangles remains open."
+b26c49180b83bf949a81df13cdfe602a_8d5021e8.json,8d5021e8.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+b45f198d54804113935eee8d2ad37f76_be94b721.json,be94b721.json,test output,The description does not select one shape among the available shapes.
+b52ccf43141004da8d319b11cb4fbe31_12422b43.json,12422b43.json,test output,"The checkerboard colors, starting position and treatment of gray cells are unspecified."
+b57b1b4f5f58b6e9491d3d14b12c4b17_12422b43.json,12422b43.json,test output,The repeat unit is unclear. Repeating all occupied rows and repeating just the gray-marked rows give different continuations.
+b65c0d54af5798cb068e6b514ea459cc_834ec97d.json,834ec97d.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+b7a44004857f73c225c96aa308200d96_6df30ad6.json,6df30ad6.json,test output,Several fill colors are allowed on the test input.
+b80b87730c1faaf88cea59a5c6d69063_d4469b4b.json,d4469b4b.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+b855f53fe7103a0a625cc618c24e4cce_99fa7670.json,99fa7670.json,test output,No transformation is stated beyond following the examples.
+b92c88147f16e81df65ec8ae0113623c_6df30ad6.json,6df30ad6.json,test output,Colors 3 and 7 tie for most frequent nonbackground color outside the gray shape in the test input.
+b9d3dceebe1c4fd1f649004aa37859ef_6150a2bd.json,6150a2bd.json,test output,"The axis or order of reversal is unresolved. A row reversal, a column reversal and a half turn need not agree."
+bb23256944dc96712009e3218b01dfb7_59341089.json,59341089.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+bbc5b0a1356bf702baa340ab4f98cc72_6df30ad6.json,6df30ad6.json,test output,Colors 3 and 7 tie for most frequent nonbackground color outside the gray shape in the test input.
+bc161afc811daae14682622634baf3cc_5783df64.json,5783df64.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+bc83391aa21644d749cf5c0d93374321_7468f01a.json,7468f01a.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+be194891189c992c9d5bb13935783a32_17cae0c1.json,17cae0c1.json,test output,No complete assignment of colors to the three input shapes is given.
+c0841ccd8b2c5b64b36888e79697cb1a_d4a91cb9.json,d4a91cb9.json,test output,The two possible bends between endpoints give different paths. The written instructions do not select one.
+c0a75d3dcd48cf780a96f7a9a875dfb6_94f9d214.json,94f9d214.json,test output,A color or count alone leaves several placements of the red cells possible.
+c3450bef9560f5ef1d4fbe38afba97e3_137f0df0.json,137f0df0.json,test output,The description does not identify which edge cells change or what counts as connected.
+c3e7df97dcf4835ff92bff871e7e4a34_27a28665.json,27a28665.json,test output,The mapping between input pattern and output color is unspecified.
+c45dd49a0edcc95241fbfd05d35c9dac_aa18de87.json,aa18de87.json,test output,The instructions leave the extent or orientation of fill in the partial triangles undetermined.
+c475b242b5dd079fae69515bd78e7741_f8ff0b80.json,f8ff0b80.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+c5dcbaee2832c1a68e48f3f20d5f7d34_9a4bb226.json,9a4bb226.json,test output,The instructions do not select one block among four.
+c6218d7320d50ae74968b85a7e831bda_b6afb2da.json,b6afb2da.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+c6c5e0e0c07e573cd63c7fad29928e10_a1570a43.json,a1570a43.json,test output,The dimensions or displacement of the red shape within the markers are unspecified.
+c8d19ffca87730ddf4cb9c5f82d86e8d_f8ff0b80.json,f8ff0b80.json,test output,The color order or grid dimensions are unspecified.
+ca7386edb3ec2c741e4d11403d3526dc_feca6190.json,feca6190.json,test output,"The diagonal placement, starting direction or grid size is unresolved. The examples use different output sizes."
+ca7386edb3ec2c741e4d11403d3526dc_ff28f65a.json,ff28f65a.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+cadd12df9bd49b9d5b908816b0551da2_484b58aa.json,484b58aa.json,test output,"A repeating pattern is mentioned without identifying the period, alignment or a unique replacement for each damaged row."
+cb29d3449105481e91c41837b2f9ecee_a5313dff.json,a5313dff.json,test output,The boundaries of the area to color are unspecified.
+cd433c4f94e5f6ea155aa3324d340775_ff28f65a.json,ff28f65a.json,test output,A count or reference to an example does not specify where to place the blue cells in the 3 by 3 output.
+cdd7fc001b6eb6ca21ecf54491a00293_1e0a9b12.json,1e0a9b12.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+cf63a4589ebcb9b288db01bd88e251ba_e69241bd.json,e69241bd.json,test output,The text does not specify which connected regions take which colors.
+d0baee11639fa7005fad406203ef4b3b_feca6190.json,feca6190.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+d16cd9b08bf76b69e2f5bad23c072223_9356391f.json,9356391f.json,example fit,The instructions cover the rings only. The example E2 also changes the palette key. The description does not determine that part of the output.
+d2893af8e9400f9d4e9f67013a7759c7_aa18de87.json,aa18de87.json,test output,The instructions leave the extent or orientation of fill in the partial triangles undetermined.
+d3a34f72017d512b6a5d89256cf87bc3_5b6cbef5.json,5b6cbef5.json,test output,The number or positions of copies in the larger grid are unspecified.
+d427e8b853550961c44eecd0fee85f70_239be575.json,239be575.json,test output,The description leaves the choice of output color open.
+d479e862ecd0945ceec3ff90138b2dbf_aa18de87.json,aa18de87.json,test output,The instructions leave the extent or orientation of fill in the partial triangles undetermined.
+d53bf52561e5d0c5e04beec6768e5bad_60c09cac.json,60c09cac.json,test output,A size or count is given without the placement of colored cells on the enlarged grid.
+d5db4210c1605dabeff34375d5110251_575b1a71.json,575b1a71.json,test output,No unique mapping of the blank cells to colors is given for different row and column positions.
+d67afe766c3765d2b9f66a639ed2366a_5b6cbef5.json,5b6cbef5.json,test output,The fourth lower-left copy is both part of a completed left edge and described as shifted. Whether the corner remains filled is unresolved.
+d692f427dcd1a02b5b4faa2fd698291b_c59eb873.json,c59eb873.json,test output,The multiplier is missing.
+d7021078306a318187d9212bc1033dd7_60c09cac.json,60c09cac.json,test output,A size or count is given without the placement of colored cells on the enlarged grid.
+d879f30bab9c1ed790f380fef2ef19ca_9c56f360.json,9c56f360.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+d9b069d8a7300c97c92163cea25a411a_feca6190.json,feca6190.json,test output,"The diagonal placement, starting direction or grid size is unresolved. The examples use different output sizes."
+d9fa6afaa8136db88c1341008caeed55_5783df64.json,5783df64.json,test output,The description leaves the reading order or grouping into rows open. Scanning rows and scanning columns yield different results.
+da1b576b3e719bb309d7c2591a2fdded_7f4411dc.json,7f4411dc.json,test output,The description gives no criterion for which attached cells to remove or which rectangles to retain.
+da1b576b3e719bb309d7c2591a2fdded_d4a91cb9.json,d4a91cb9.json,test output,The two possible bends between endpoints give different paths. The written instructions do not select one.
+db27f4b54b8fbcd5752d8966824c433d_91714a58.json,91714a58.json,test output,The text gives no criterion for selecting and completing the box among surrounding cells.
+db5419a91c4a7f064cbb33ed596558cf_3979b1a8.json,3979b1a8.json,test output,The description does not specify the order and placement of the border colors for the expanded grid.
+dc90c568e899119f6c14b8a2e690a87e_91714a58.json,91714a58.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+dd55f7f830586bcacfca0489ba65e224_bbc9ae5d.json,bbc9ae5d.json,test output,Copying a particular example for this test does not specify an operation on the worked examples.
+ddf05f205fcfa02743d9b53b6a4a887b_f8ff0b80.json,f8ff0b80.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+ddf05f205fcfa02743d9b53b6a4a887b_feca6190.json,feca6190.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+e062929941b0e5a81c903759212fb42b_137f0df0.json,137f0df0.json,test output,The rule does not specify longer runs or how to treat intersections of rows and columns.
+e062929941b0e5a81c903759212fb42b_e69241bd.json,e69241bd.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+e0ca23fc8608e4415494fa1dccea837c_27a28665.json,27a28665.json,test output,The mapping between input pattern and output color is unspecified.
+e13f835cab765619a96c578f3fa3eca6_484b58aa.json,484b58aa.json,test output,"A repeating pattern is mentioned without identifying the period, alignment or a unique replacement for each damaged row."
+e19a7333c23f83be137a51ec537f9613_27a28665.json,27a28665.json,test output,The mapping between input pattern and output color is unspecified.
+e19a7333c23f83be137a51ec537f9613_855e0971.json,855e0971.json,test output,The text supplies no rule for determining which rows or columns receive black cells.
+e19a7333c23f83be137a51ec537f9613_8d5021e8.json,8d5021e8.json,test output,The text gives no placement and orientation for each copy.
+e2e75046ad7a5b3d8139e284cec687bb_9c56f360.json,9c56f360.json,test output,No stopping position is specified for the leftward movement.
+e32feee5a511aaec1cda3e525ea927f6_3979b1a8.json,3979b1a8.json,test output,The description does not specify the order and placement of the border colors for the expanded grid.
+e35023b755c14aa0551170f7f51573ea_9356391f.json,9356391f.json,example fit,The instructions cover the rings only. The example E2 also changes the palette key. The description does not determine that part of the output.
+e4892f6b64f5142725b213bd7d751331_6df30ad6.json,6df30ad6.json,test output,The region to fill and how to resolve equally close colors are unspecified.
+e50624c58c0db044b7a82f65e89f295d_27a28665.json,27a28665.json,test output,"The cross is the only pattern covered. The stated color does not establish a conflict on the cross example, and no other shape is covered."
+e76803f27b99617532fa574a24a8eac8_6df30ad6.json,6df30ad6.json,example fit,In E2 colors 2 and 9 are equally close to the gray region under grid distance. The example uses one of them. No tie breaker is given.
+e7cef78320f7f1427e67bd4fe91990bf_2204b7a8.json,2204b7a8.json,example fit,The two named bar colors apply to the test. The rule does not say how to treat the different colors in the examples.
+e9084d84f6d8669043736fb424c6d12b_d4469b4b.json,d4469b4b.json,example fit,The rule covers blue inputs and leaves the other colors open. The covered examples agree.
+eb023e0d3aa7bd2a158de877a4cf6140_17cae0c1.json,17cae0c1.json,test output,No complete assignment of colors to the three input shapes is given.
+ec0e37e76c3719bffce29af17c9f4725_6df30ad6.json,6df30ad6.json,example fit,In E2 colors 2 and 9 are equally close to the gray region under grid distance. The example uses one of them. No tie breaker is given.
+ec447777820844f233cfad91932b0891_3979b1a8.json,3979b1a8.json,test output,The description does not specify the order and placement of the border colors for the expanded grid.
+ece729ac837a299b91b77a26ca7aef70_7f4411dc.json,7f4411dc.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+ed2e23c2cbbf8a5411f9a61e39f9e57e_9356391f.json,9356391f.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+edc7850dd3c0836d716b05ecde40f5f0_8d5021e8.json,8d5021e8.json,test output,A three-row tile beginning at row 5 overlaps the tile at row 3 and leaves the last row open. Using row 6 would silently repair the stated coordinates.
+ee11e1dac29bc47c4e9c5835aea7cd76_e48d4e1a.json,e48d4e1a.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+ee75b0042f4a2e6e46e567608663d77d_8d5021e8.json,8d5021e8.json,test output,The original tile orientation or the order of reflections in the six positions is not determined.
+ef7fb6c6638343f0fa88bad6fb4baf57_834ec97d.json,834ec97d.json,test output,The stopping condition and placement of the colored lines are not defined.
+ef7fb6c6638343f0fa88bad6fb4baf57_b6afb2da.json,b6afb2da.json,test output,"The text does not identify what to copy, or which parts of the example color pattern apply."
+f076bb4cb6e46d77872910f2120690e4_272f95fa.json,272f95fa.json,test output,No complete mapping between grid regions and colors is specified.
+f220de96a10817b18c8e041cfc892a03_575b1a71.json,575b1a71.json,test output,No unique mapping of the blank cells to colors is given for different row and column positions.
+f352a608948d733b8c770751e445eea4_5207a7b5.json,5207a7b5.json,test output,"The number, size or position of successive rectangles remains open."
+f4ab1e6fed6e484ab6825cd85fb381a7_1e0a9b12.json,1e0a9b12.json,test output,The row or column placements of the individual colors are unspecified.
+f52e60932613eae87a17b9d58bbc3e4c_6150a2bd.json,6150a2bd.json,test output,"The axis or order of reversal is unresolved. A row reversal, a column reversal and a half turn need not agree."
+f5406f0052db90b69b92f654a2b85a41_272f95fa.json,272f95fa.json,test output,No complete mapping between grid regions and colors is specified.
+f5a760cb5c223e7ccb8eb34c94844e35_e48d4e1a.json,e48d4e1a.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+f5a760cb5c223e7ccb8eb34c94844e35_f25fbde4.json,f25fbde4.json,test output,The extent of the crop and scaling operation are not both determined. Doubling the full grid and doubling only the colored area differ.
+f5f9deced6e3bb9274cf6aeec9829a6d_8d5021e8.json,8d5021e8.json,test output,The original tile orientation or the order of reflections in the six positions is not determined.
+f649d6eb34f7b0ab966dcb6a36e60146_f8ff0b80.json,f8ff0b80.json,test output,A 1 by 1 output cannot hold the ordered list of several colors. No single color selection is specified.
+f659e49b6e0a3f73ca70a8dcda4a94cc_d4a91cb9.json,d4a91cb9.json,test output,The two possible bends between endpoints give different paths. The written instructions do not select one.
+f7217d2a68babc06d246b9413cd9f08a_b8825c91.json,b8825c91.json,test output,The missing cells could be completed in several ways. No operation is specified.
+f76082c46d126cc1a0c13c1f1e723edb_484b58aa.json,484b58aa.json,test output,"A repeating pattern is mentioned without identifying the period, alignment or a unique replacement for each damaged row."
+f8e9aaf9483e478e6bd17dde846b79ae_17cae0c1.json,17cae0c1.json,test output,No complete assignment of colors to the three input shapes is given.
+f984748a41d3738c92032ce339074ab5_ff28f65a.json,ff28f65a.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+fc495ddcfe52a76a2f9afed55ca2dc99_af22c60d.json,af22c60d.json,test output,"The reflection axes, center or replacement of corrupted cells cannot be uniquely recovered."
+fc778fd62d0345dcab08c8a5b1e2e41b_feca6190.json,feca6190.json,test output,"The diagonal placement, starting direction or grid size is unresolved. The examples use different output sizes."
+fcad412bb77af2949b9089f9ba68439d_5207a7b5.json,5207a7b5.json,test output,"The number, size or position of successive rectangles remains open."
+fcaec52804bd12d961cad270ff98c0f3_ff28f65a.json,ff28f65a.json,test output,A count or reference to an example does not specify where to place the blue cells in the 3 by 3 output.
+fcb244a86ddc5371c7c368d001d8cb7a_27a28665.json,27a28665.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+fcb244a86ddc5371c7c368d001d8cb7a_855e0971.json,855e0971.json,test output,"No operation is stated. The text gives a reaction, a guess, or a general reference to the examples."
+fe2314216ec2492139a93e447f4fcc63_e48d4e1a.json,e48d4e1a.json,test output,Referring to example 3 does not specify how to transform a new input.
+ffbb0029213d80cec7a1319f2ff3da4b_484b58aa.json,484b58aa.json,test output,"A repeating pattern is mentioned without identifying the period, alignment or a unique replacement for each damaged row."
+T009,6df30ad6.json,test output,Colors 3 and 7 each occur five times. The rule appeals to context to break ties without specifying which color to choose.
+T011,9356391f.json,test output,The center condition alone does not determine the outer values and their displacement on the test grid.
+T022,484b58aa.json,test output,Several intact rows resemble the damaged row. The text does not specify which one to copy.
+T032,af24b4cc.json,example fit,The middle row can be selected in more than one way. The possible outputs include the demonstrated grids.
+T048,833dafe3.json,test output,The lookup table does not specify how to fill the test grid starting at row 3.
+T056,6f473927.json,test output,The stated formula for the leading zeros disagrees with the calculations in the response.
+T059,d4469b4b.json,test output,The criteria for choosing among the three templates overlap.
+T078,9a4bb226.json,test output,Four blocks satisfy the condition for the crop. The rule gives no way to select one.
+T089,ff28f65a.json,test output,The corner condition leaves the bottom two rows unspecified.
+T093,af22c60d.json,test output,The placement rule refers to rows 31 and 32 on a grid with 30 rows.
+T096,484b58aa.json,test output,The test period is given without a rule for selecting a period on other inputs.
+A001,239be575.json,example fit,There is more than one central two by two block on a grid with odd dimensions.
+A002,bbc9ae5d.json,example fit,The rule specifies a prefix of length three without specifying how its length varies across examples.
+A010,27a28665.json,example fit,The increment applies to uniform middle rows. The rule leaves other row patterns open.
+A013,855e0971.json,example fit,The grouping requires uniform rows. Examples 2 and 4 also contain multicolored rows.
+A014,855e0971.json,example fit,Examples 2 and 4 contain multicolored rows. The instructions for grouping uniform rows leave their grouping open.
+A015,5b6cbef5.json,example fit,The templates cover digits 0 and 2. No template is given for the other digits in the examples.

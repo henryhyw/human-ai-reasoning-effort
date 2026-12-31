@@ -982,9 +982,7 @@ def run_positions(x, rectangle=False, **_):
         y[r, c] = (
             1
             if horizontal_end and vertical_end
-            else 4
-            if horizontal_end or vertical_end
-            else 2
+            else 4 if horizontal_end or vertical_end else 2
         )
     return y
 
@@ -1474,7 +1472,146 @@ def blue_cross(x, **_):
     return decode("050|555|050")
 
 
+def repeat_colored_rows(x, **_):
+    y = x.copy()
+    end = np.flatnonzero((x != 0).any(axis=1))[-1] + 1
+    pattern = x[: end - 1].copy()
+    pattern[pattern == 5] = 0
+    for r in range(end, len(x)):
+        y[r] = pattern[(r - end) % len(pattern)]
+    return y
+
+
+def nearest_bar(x, **_):
+    if np.all(x[0] == x[0, 0]) and np.all(x[-1] == x[-1, 0]):
+        return nearest_side_colour(x.T).T
+    return nearest_side_colour(x)
+
+
+def cross_color(x, edge_centers=False, **_):
+    mid = np.asarray([x[0, 1], x[1, 0], x[1, 2], x[2, 1]])
+    if edge_centers:
+        return np.array([[2 if np.all(mid == 0) else 1]])
+    if not np.array_equal(
+        x != 0, np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dtype=bool)
+    ):
+        raise ValueError("Only the cross is specified")
+    return np.array([[2]])
+
+
+def fixed_tile_positions(x, **_):
+    return np.kron(
+        np.array([[1, 0, 0, 1], [1, 1, 1, 1], [1, 0, 0, 1], [0, 1, 0, 1]]), x
+    )
+
+
+def unmarked_stripes(x, **_):
+    ((r, c),) = np.argwhere(x != 0)
+    y = np.zeros_like(x)
+    y[: r + 1, c::2] = x[r, c]
+    return y
+
+
+def center_between_markers(x, **_):
+    green, red = np.argwhere(x == 3), np.argwhere(x == 2)
+    delta = green.max(0) + green.min(0) - red.min(0) - red.max(0)
+    if np.any(delta % 2):
+        raise ValueError("Two centers are equally close")
+    y = np.where(x == 2, 0, x)
+    y[tuple((red + delta // 2).T)] = 2
+    return y
+
+
+def block_corners(x, **_):
+    y = np.zeros((4, 5), dtype=int)
+    y[1, 1:4] = x[1, [1, 4, 7]]
+    y[2, 1:4] = x[7, [2, 5, 8]]
+    return y
+
+
+def fixed_regions(x, top=7, middle=6, **_):
+    y = compartment_colours(x)
+    y[y == 2] = top
+    y[y == 6] = middle
+    return y
+
+
+def red_rays(x, **_):
+    # With no red source cells the operation leaves the input intact.
+    if (x == 2).any():
+        raise ValueError("Red seed cells require explicit line tracing")
+    return x.copy()
+
+
+def corner_bands(x, **_):
+    """Apply the final lower-corner conditions as well as the initial band definitions."""
+    height, width = x.shape
+    i, j = np.where(x == 2)
+    top, bottom = (height + 2) // 3, height - height // 3
+    left, right = (width + 2) // 3, width - width // 3
+    y = np.zeros((3, 3), dtype=int)
+    y[0, 0] = i.min() < top and j.min() < left
+    y[0, 2] = i.min() < top and j.max() >= right
+    y[1, 1] = ((i >= top) & (i < bottom)).any() and ((j >= left) & (j < right)).any()
+    y[2, 0] = ((i >= bottom) & (j < left)).any()
+    y[2, 2] = ((i >= bottom) & (j >= right)).any()
+    return y
+
+
+def shift_between_borders(x, **_):
+    """Center the red shape horizontally between the fixed marker rows."""
+    rows = np.unique(np.where(x == 3)[0])
+    red = np.argwhere(x == 2)
+    if (
+        red[:, 0].min() + red[:, 0].max() != rows.sum()
+        or np.isin(red[:, 0], rows).any()
+    ):
+        raise ValueError("Vertical displacement is unspecified")
+    shift = (x.shape[1] - 1 - red[:, 1].max() - red[:, 1].min()) // 2
+    y = np.where(x == 2, 0, x)
+    y[red[:, 0], red[:, 1] + shift] = 2
+    return y
+
+
+def stated_example_features(name, x):
+    """Predictions that remain defined without a complete output grid."""
+    if name == "shift_between_borders":
+        for r in np.unique(np.where(x == 3)[0]):
+            for c in range(x.shape[1]):
+                yield int(r), c, int(x[r, c])
+    if name == "majority_position_blocks":
+        for c in (0, 3, 6):
+            try:
+                value = majority_position_value(x[:, c : c + 3], c)
+            except ValueError:
+                continue
+            for r, j in np.ndindex(3, 3):
+                yield r, c + j, value
+
+
+def move_two(x, **_):
+    red = np.argwhere(x == 2)
+    green = np.argwhere(x == 3)
+    options = []
+    for delta in ((2, 0), (-2, 0), (0, 2), (0, -2)):
+        cells = red + delta
+        if np.any(cells <= 0) or np.any(cells >= np.array(x.shape) - 1):
+            continue
+        if np.any(np.abs(cells[:, None, :] - green).sum(2) <= 1):
+            continue
+        options.append(cells)
+    if len(options) != 1:
+        raise ValueError(
+            "No unique two-cell move clears the boundary and green markers"
+        )
+    result = np.where(x == 2, 0, x)
+    result[tuple(options[0].T)] = 2
+    return result
+
+
 R1_RULES = dict(
+    corner_bands=corner_bands,
+    shift_between_borders=shift_between_borders,
     pixel_repeat=pixel_repeat,
     stencil=stencil,
     rotate_arm=rotate_arm,
@@ -1565,6 +1702,18 @@ MODEL_RULES = dict(
 
 HUMAN_RULES = dict(
     MODEL_RULES,
+    repeat_colored_rows=repeat_colored_rows,
+    nearest_bar=nearest_bar,
+    move_two=move_two,
+    cross_color=cross_color,
+    fixed_tile_positions=fixed_tile_positions,
+    unmarked_stripes=unmarked_stripes,
+    center_between_markers=center_between_markers,
+    block_corners=block_corners,
+    fixed_regions=fixed_regions,
+    red_rays=red_rays,
+    unchanged=lambda x, **_: x.copy(),
+    four_copies=lambda x, **_: np.tile(x, (2, 2)),
     nearest_colour=nearest_colour,
     minimum_neighbours=minimum_neighbours,
     retain_components=retain_components,

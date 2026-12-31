@@ -33,8 +33,49 @@
   {
     "id": "T002",
     "item": "a1570a43.json",
-    "coded_program": null,
-    "model": "DeepSeek-R1"
+    "coded_program": {
+      "name": "shift_between_borders"
+    },
+    "model": "DeepSeek-R1",
+    "training_checks": [
+      {
+        "example": 0,
+        "exact": false,
+        "domain_issue": "Vertical displacement is unspecified",
+        "feature": {
+          "cell": [
+            0,
+            2
+          ],
+          "prediction": 2
+        }
+      },
+      {
+        "example": 1,
+        "prediction": "|000000000|030000030|000022200|002220000|002020000|002222000|000002000|030000030|000000000|",
+        "exact": true
+      },
+      {
+        "example": 2,
+        "exact": false,
+        "domain_issue": "Vertical displacement is unspecified",
+        "feature": {
+          "cell": [
+            1,
+            2
+          ],
+          "prediction": 2
+        }
+      },
+      {
+        "example": 3,
+        "prediction": "|30000030|00002000|00222000|00200000|02222200|00200000|30000030|00000000|00000000|",
+        "exact": true
+      }
+    ],
+    "query_prediction": "|00000000|30000030|02000000|02200000|02220000|02222200|02000000|30000030|00000000|00000000|",
+    "final_grid_matches_program": true,
+    "demonstrated_example_conflict": true
   },
   {
     "id": "T003",
@@ -2989,8 +3030,55 @@
   {
     "id": "T097",
     "item": "ff28f65a.json",
-    "coded_program": null,
-    "model": "DeepSeek-R1"
+    "coded_program": {
+      "name": "corner_bands"
+    },
+    "model": "DeepSeek-R1",
+    "training_checks": [
+      {
+        "example": 0,
+        "prediction": "|100|000|000|",
+        "exact": true
+      },
+      {
+        "example": 1,
+        "prediction": "|101|010|001|",
+        "exact": false
+      },
+      {
+        "example": 2,
+        "prediction": "|101|010|100|",
+        "exact": false
+      },
+      {
+        "example": 3,
+        "prediction": "|100|010|000|",
+        "exact": false
+      },
+      {
+        "example": 4,
+        "prediction": "|000|010|001|",
+        "exact": false
+      },
+      {
+        "example": 5,
+        "prediction": "|101|010|100|",
+        "exact": true
+      },
+      {
+        "example": 6,
+        "prediction": "|101|010|100|",
+        "exact": false
+      },
+      {
+        "example": 7,
+        "prediction": "|101|010|000|",
+        "exact": false
+      }
+    ],
+    "query_prediction": "|101|010|000|",
+    "final_grid_matches_program": true,
+    "demonstrated_example_conflict": true
   },
   {
     "id": "T098",
@@ -3751,13 +3839,27 @@
     "training_checks": [
       {
         "example": 0,
-        "exact": null,
-        "domain_issue": "The source gives no completed rule for this block configuration"
+        "exact": false,
+        "domain_issue": "The source gives no completed rule for this block configuration",
+        "feature": {
+          "cell": [
+            0,
+            6
+          ],
+          "prediction": 4
+        }
       },
       {
         "example": 1,
-        "exact": null,
-        "domain_issue": "The source gives no completed rule for this block configuration"
+        "exact": false,
+        "domain_issue": "The source gives no completed rule for this block configuration",
+        "feature": {
+          "cell": [
+            0,
+            0
+          ],
+          "prediction": 4
+        }
       },
       {
         "example": 2,
@@ -3766,8 +3868,15 @@
       },
       {
         "example": 3,
-        "exact": null,
-        "domain_issue": "The source gives no completed rule for this block configuration"
+        "exact": false,
+        "domain_issue": "The source gives no completed rule for this block configuration",
+        "feature": {
+          "cell": [
+            0,
+            3
+          ],
+          "prediction": 1
+        }
       }
     ],
     "demonstrated_example_conflict": true,

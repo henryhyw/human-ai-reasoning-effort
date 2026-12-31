@@ -946,6 +946,38 @@
       "item": "91714a58.json",
       "correct": false,
       "verified_retained_check": false
+    },
+    {
+      "id": "T002",
+      "model": "DeepSeek-R1",
+      "item": "a1570a43.json",
+      "correct": true,
+      "verified_retained_check": false
+    },
+    {
+      "id": "T097",
+      "model": "DeepSeek-R1",
+      "item": "ff28f65a.json",
+      "correct": true,
+      "verified_retained_check": true,
+      "witness": {
+        "example_number": 4,
+        "source_check_lines": [
+          1270,
+          1294
+        ],
+        "measurement": "cell",
+        "output_position_zero_based": [
+          0,
+          2
+        ],
+        "retained_prediction": 0,
+        "demonstrated_output": 1,
+        "coded_program": {
+          "name": "corner_bands"
+        },
+        "procedure_output": "|100|010|000|"
+      }
     }
   ]
 }

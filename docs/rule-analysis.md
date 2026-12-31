@@ -28,31 +28,17 @@ The [human](../analysis/data/human_procedures.json) and [model](../analysis/data
 
 [rule_checks.py](../analysis/rule_checks.py) runs the assigned procedures and compares their predictions with the recorded annotations. The reference examples and test grids are stored in [tasks.json](../analysis/data/tasks.json).
 
-In `procedure_replay.json`, `rule_and_answer_counts` reports the five rows of Figure 4 separately for people and models. Each row distinguishes rules that fit every worked example from those with at least one conflict. Unclassified responses are counted separately by answer correctness.
+In `procedure_replay.json`, `rule_and_answer_counts` reports the five rows of Figure 4 separately for people and models. Each row distinguishes rules that fit every worked example from those with at least one conflict. A rule may specify just one part of an example output. For A016 and T002 the stated operation fixes a cell incorrectly even though it leaves other cells open. The replay checks that cell directly. For each unclassified record, [rule_exclusions.csv](../analysis/data/rule_exclusions.csv) identifies the unresolved question and the missing information. Example numbers in the notes start at one. A missing test output takes priority if both questions are unresolved.
 
 ### Editing when the stated rule predicts the correct grid
 
 For each puzzle, we compare mean net cell changes between correct and incorrect human submissions whose stated rules reproduce every worked example and predict the correct test output. Only puzzles with both outcomes contribute. The analysis joins the rule records to `harc_canvas_work.csv` by `response_id` and reports the counts in `procedure_replay.json` under `editing_with_correct_rule_predictions`.
 
-### Incorrect human submissions consistent with a rule contradicted by an example
-
-The seven responses in this category can be located in [human_procedures.json](../analysis/data/human_procedures.json) by puzzle and participant prefix. Each full response identifier combines the participant identifier and puzzle filename.
-
-| Puzzle | Participant prefix |
-| --- | --- |
-| a1570a43 | 0325bcc6 |
-| e48d4e1a | 021fadfb |
-| 32e9702f | 8895269c |
-| 32e9702f | a86c1bc6 |
-| 32e9702f | 18558d1f |
-| 32e9702f | 061f0690 |
-| f8ff0b80 | 1337f458 |
-
 ### Reported discrepancies in final rules
 
-[retained_checks.json](../analysis/data/retained_checks.json) contains the 49 model responses flagged for possible conflicts between a final rule and a worked example. The 33 records with `verified_retained_check: true` identify specific discrepancies repeated by the final rule. Each retained-discrepancy record includes the source line range, worked example, checked feature, predicted and demonstrated values, and test correctness. Cell positions are zero-based where specified.
+[retained_checks.json](../analysis/data/retained_checks.json) contains the 51 model responses flagged for possible conflicts between a final rule and a worked example. The 34 records with `verified_retained_check: true` identify specific discrepancies repeated by the final rule. Each retained-discrepancy record includes the source line range, worked example, checked feature, predicted and demonstrated values, and test correctness. Cell positions are zero-based where specified.
 
-The `correct_model_answers_with_example_conflicts` entry lists the 10 responses in which a rule contradicted an example but predicted the correct submitted answer. Its `same_error_reported_during_reasoning` field identifies the five in which the model had reported that specific discrepancy. The red/dark-red example is T023 (puzzle 6df30ad6).
+The `correct_model_answers_with_example_conflicts` entry lists the 12 responses in which a rule contradicted an example but predicted the correct submitted answer. Its `same_error_reported_during_reasoning` field identifies the six in which the model had reported that specific discrepancy. The red/dark-red example is T023 (puzzle 6df30ad6).
 
 ### Grid identification
 

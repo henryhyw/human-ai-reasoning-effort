@@ -16,7 +16,14 @@ from scipy.stats import t
 
 from editing import cell_work, decode as decode_editor_grid
 from effort import nuisance_rank
-from procedures import HUMAN_RULES, MODEL_RULES, R1_RULES, decode, encode
+from procedures import (
+    HUMAN_RULES,
+    MODEL_RULES,
+    R1_RULES,
+    decode,
+    encode,
+    stated_example_features,
+)
 from source_files import MODEL_RESPONSES, fetch
 from statistics_support import residualize
 
@@ -518,6 +525,7 @@ def rule_and_answer_counts(humans, models, tasks, reviewed):
     """Cross-tabulate example fit and the three test grids in Figure 4."""
     outcomes = submission_outcomes(models)
     retained = {r["id"] for r in reviewed if r["verified_retained_check"]}
+    assert len(reviewed) == len({r["id"] for r in reviewed})
     for row in reviewed:
         assert outcomes[row["id"]] == row["correct"]
 
@@ -531,6 +539,7 @@ def rule_and_answer_counts(humans, models, tasks, reviewed):
     }
     result = {}
     correct_with_conflict = []
+    unresolved = set()
     for group, records in [("people", humans), ("models", models)]:
         table = {name: {"fit": 0, "conflict": 0} for name in patterns.values()}
         missing = {"correct": 0, "incorrect": 0}
@@ -551,6 +560,7 @@ def rule_and_answer_counts(humans, models, tasks, reviewed):
                 correct = outcomes[record["id"]]
                 same = record.get("final_grid_matches_program")
             if prediction is None or same is None or not (fit or conflict):
+                unresolved.add(record.get("id", record.get("response_id")))
                 missing["correct" if correct else "incorrect"] += 1
                 continue
 
@@ -560,6 +570,10 @@ def rule_and_answer_counts(humans, models, tasks, reviewed):
                 correct_with_conflict.append(record["id"])
 
         result[group] = {"classified": table, "unclassified": missing}
+    with (DATA / "rule_exclusions.csv").open() as source:
+        exclusions = list(csv.DictReader(source))
+    assert len(unresolved) == len(exclusions)
+    assert unresolved == {r["record"] for r in exclusions if r["reason"].strip()}
     result["correct_model_answers_with_example_conflicts"] = {
         "responses": sorted(correct_with_conflict),
         "same_error_reported_during_reasoning": sorted(
@@ -596,9 +610,7 @@ def verify_stated_rules():
             registry = (
                 HUMAN_RULES
                 if human
-                else R1_RULES
-                if row["id"].startswith("T")
-                else MODEL_RULES
+                else R1_RULES if row["id"].startswith("T") else MODEL_RULES
             )
             function = registry[spec["name"]]
             if human:
@@ -607,9 +619,15 @@ def verify_stated_rules():
                 predicted, _ = apply_rule(function, x, spec, examples)
                 check = row["training_checks"][index]
                 if predicted is None:
-                    assert check["exact"] is None or row.get("procedure_scope"), (
-                        row.get("id", row.get("response_id"))
-                    )
+                    if "feature" in check:
+                        i, j = check["feature"]["cell"]
+                        value = check["feature"]["prediction"]
+                        assert (i, j, value) in stated_example_features(spec["name"], x)
+                        assert check["exact"] is False and y[i, j] != value
+                        continue
+                    assert check["exact"] is None or row.get(
+                        "procedure_scope"
+                    ), row.get("id", row.get("response_id"))
                     continue
                 assert encode(predicted) in check.get(
                     "allowed_stated_predictions", [check.get("prediction")]
@@ -617,9 +635,11 @@ def verify_stated_rules():
                 if check["exact"] is not None:
                     assert bool(np.array_equal(predicted, y)) == check["exact"]
                 counts[
-                    "human_example_predictions"
-                    if human
-                    else "model_example_predictions"
+                    (
+                        "human_example_predictions"
+                        if human
+                        else "model_example_predictions"
+                    )
                 ] += 1
             predicted, _ = apply_rule(function, decode(item["query"]), spec, examples)
             if predicted is not None and row.get("query_prediction") is not None:
@@ -667,7 +687,7 @@ def verify_stated_rules():
         humans, models, tasks, census["rows"]
     )
     counts["verified_retained_discrepancies"] = verified
-    assert verified == 33 and counts["human_assigned"] == 340
+    assert verified == 34 and counts["human_assigned"] == 368
     counts["editing_with_correct_rule_predictions"] = (
         compare_edits_for_predictive_rules(humans, tasks)
     )
